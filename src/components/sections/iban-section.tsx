@@ -64,7 +64,7 @@ export function IBANSection() {
               <Building2 className={styles.paymentIcon} />
               <p className={styles.eyebrow}><T>{"Banka Transfer Bilgileri"}</T></p>
               <h3><T>{bankName}</T></h3>
-              <p className={styles.paymentDescription}><T>{"Meg Yazılım ve Teknoloji Ltd. Şti."}</T></p>
+              <p className={styles.paymentDescription}>Emre Dargaç</p>
               <div className="flex items-center justify-between mb-3 text-xs text-muted-foreground"><span><T>{"IBAN Numarası"}</T></span><span aria-live="polite"><T>{copied ? "Kopyalandı!" : ""}</T></span></div>
               <div className={styles.iban}><code><T>{IBAN}</T></code><LocalizedElement as="button" onClick={handleCopy} title="Kopyala" aria-label="IBAN numarasını kopyala">{copied ? <Check /> : <Copy />}</LocalizedElement></div>
               <p className={styles.paymentNote}><T>{"Lütfen ödeme açıklama kısmına "}</T><strong className="text-foreground"><T>{"Proje Adınızı"}</T></strong> <T>{" belirtmeyi unutmayın."}</T></p>
