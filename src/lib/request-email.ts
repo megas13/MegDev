@@ -104,7 +104,7 @@ export function requestEmail(kind: "lead" | "booking", d: Fields) {
  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#ffffff" style="max-width:580px;border-radius:18px;border:1px solid #e6e2db;overflow:hidden;font-family:Arial,Helvetica,sans-serif">
  <tr><td bgcolor="#171715" style="padding:23px 6%;border-radius:17px 17px 0 0;color:#ffffff;font-weight:bold;font-size:26px;letter-spacing:-1.3px"><span style="color:#ff6828;letter-spacing:1px;font-style:italic">///</span> megdev</td></tr>
  <tr><td style="padding:26px 6% 0"><h1 style="margin:0;font-size:28px;letter-spacing:-1px;line-height:1.2">${title}<span style="color:#ff570f">.</span></h1>
- <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed;line-height:1.45">${details}</table>
+ <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed;line-height:1.45"><colgroup><col width="38%"><col width="62%"></colgroup>${details}</table>
  ${d.note ? '<div style="background:#f7f6f2;padding:16px;margin-top:20px;font-size:15px;line-height:1.5;overflow-wrap:anywhere;border-left:3px solid #ff570f"><b>Müşteri notu</b><br>' + escape(d.note).replace(/\r?\n/g, "<br>") + "</div>" : ""}
  </td></tr>
  <tr><td style="padding:25px 6%"><table role="presentation" cellspacing="0" cellpadding="0"><tr><td bgcolor="#ff6926" style="border-radius:28px"><a href="${url}" style="display:inline-block;color:#171715;text-decoration:none;font-size:15px;font-weight:bold;padding:14px 21px">${button} &nbsp;↗</a></td></tr></table>
