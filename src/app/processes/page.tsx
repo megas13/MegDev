@@ -1,22 +1,10 @@
-import { localizeMetadata } from "@/lib/i18n/server"
-import type { Metadata } from "next"
-import { PageIntro } from "@/components/ui/page-intro"
-import { ProcessesSection } from "@/components/sections/processes-section"
-import { FAQSection } from "@/components/sections/faq-section"
-
-const sourceMetadata: Metadata = {
-  title: "Çalışma Süreçlerimiz",
-  description: "Projelerimizi 6 aşamalı süreçle titizlikle yönetiyoruz: Analiz, Tasarım, Geliştirme, Test, Yayınlama, Destek.",
-}
-
-export default function ProcessesPage() {
-  return (
-    <div>
-      <PageIntro index="04" eyebrow="BİRLİKTE ÜRETİYORUZ" title="Süreçlerimiz" description="Projenizi fikir aşamasından lansmana kadar titizlikle yönettiğimiz 6 aşamalı süreç." />
-      <ProcessesSection />
-      <FAQSection />
-    </div>
-  )
-}
-
-export async function generateMetadata() { return localizeMetadata(sourceMetadata) }
+import {localizeMetadata} from "@/lib/i18n/server"
+import {T} from "@/components/i18n/text"
+import {Intro,Questions} from "@/components/agency/intro"
+import {processes} from "@/constants"
+import Link from "@/components/i18n/link"
+export async function generateMetadata(){return localizeMetadata({title:"Çalışma sürecimiz"})}
+export default function Processes(){return <><div className="wrap inside">
+<Intro label="SÜREÇ" title="Çalışma sürecimiz" description="İlk görüşmeden yayına kadar her aşamada neyi teslim edeceğimizi birlikte belirliyoruz."/>
+<div className="steps">{processes.map(p=><article key={p.id}><small>0{p.id}</small><h3><T>{p.title}</T></h3><p><T>{p.description}</T></p></article>)}</div>
+<Link className="btn dark" href="/track"><T>Projemi takip et</T> ↗</Link></div><Questions/></>}

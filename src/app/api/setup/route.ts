@@ -1,3 +1,4 @@
+import {isAdminRequest, unauthorized} from "@/lib/admin-auth"
 import { NextResponse } from "next/server"
 import { adminRequest } from "@/lib/nhost"
 
@@ -62,7 +63,9 @@ const CREATE_TABLES = `
   );
 `
 
-export async function GET() {
+export async function POST() {
+  if(!(await isAdminRequest()))return unauthorized()
+  if(process.env.NODE_ENV!=="development")return new Response(null,{status:404})
   try {
     const result = await adminRequest(
       `migration_run_sql($sql: String!) { migration_run_sql(sql: $sql) }`,

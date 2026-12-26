@@ -1,22 +1,12 @@
-import { localizeMetadata } from "@/lib/i18n/server"
-import type { Metadata } from "next"
-import { ContactSection } from "@/components/sections/contact-section"
-import { FAQSection } from "@/components/sections/faq-section"
-import { PageIntro } from "@/components/ui/page-intro"
-
-const sourceMetadata: Metadata = {
-  title: "İletişim",
-  description: "Meg Dev ile iletişime geçin. Projeleriniz için teklif alın ve size özel çözümler keşfedin.",
+import {localizeMetadata} from "@/lib/i18n/server"
+import {Questions} from "@/components/agency/intro"
+import {ContactSection} from "@/components/sections/contact-section"
+import {catalog} from "@/components/agency/catalog"
+import {getLanguage} from "@/lib/i18n/server"
+export async function generateMetadata(){return localizeMetadata({title:"İletişim",description:"Web tasarımı, reklam ve yazılım projeleriniz için MegDev ekibinden teklif alın."})}
+export default async function Contact({searchParams}:{searchParams:Promise<{service?:string}>}){
+ const {service}=await searchParams
+ const selected=catalog.find(item=>item.slug===service)
+ const {t}=await getLanguage()
+ return <><ContactSection key={service} subject={selected?t(selected.title):""}/><Questions/></>
 }
-
-export default function ContactPage() {
-  return (
-    <div>
-      <PageIntro eyebrow="İletişim" title="Birlikte başlayalım." description="Projeniz hakkında konuşmak için bize ulaşın. Size en kısa sürede dönüş yapalım." index="06" />
-      <ContactSection />
-      <FAQSection />
-    </div>
-  )
-}
-
-export async function generateMetadata() { return localizeMetadata(sourceMetadata) }

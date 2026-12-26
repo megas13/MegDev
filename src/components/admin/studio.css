@@ -1,0 +1,66 @@
+.login,.studio{--orange:#ff7339;background:#151515;color:#f8f7f2;font-family:Geist,Arial,sans-serif;min-height:100svh}
+.login button,.studio button{cursor:pointer}
+.brand{font-size:34px;letter-spacing:-.07em;font-weight:820}
+.brand em{color:#ff570f;letter-spacing:-.06em;font-style:italic;margin-right:6px}
+.login{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:#f8f7f2;color:#151513}
+.login .cover{position:relative;background:#ff570f;height:100%;overflow:hidden;min-height:620px}
+.cover div{font-size:8.6vw;font-weight:750;line-height:.9;letter-spacing:-.075em;padding:5vw}
+.cover span,.overview h1 span{color:white}
+.cover img{position:absolute;width:min(83%,64vh);bottom:0;right:1%}
+.login form{width:min(80%,390px);margin:auto}
+.login h1,.studio main h1{font-size:clamp(32px,3.4vw,60px);letter-spacing:-.06em;font-weight:680;line-height:1.08}
+.login h1{margin:66px 0 42px}
+.login label{font-size:14px;font-weight:600}
+.login .field,.login form>button{display:flex;align-items:center;justify-content:space-between;border-radius:14px;margin:10px 0 22px;padding:0 18px;background:white;border:1px solid #ccc}
+.login input{height:56px;outline:none;width:90%}
+.login .field:focus-within{border-color:#ff570f}
+.login form>button{width:100%;height:56px;background:#151515;color:white;font-weight:600;border:none}
+.login .sample{font-size:14px;color:#555}
+.login p{color:#bb3700}
+.studio{--primary:var(--orange);--primary-dark:#ff570f}
+.studio aside{position:fixed;inset:0 auto 0 0;background:#1d1d1d;width:245px;display:flex;flex-direction:column;overflow:auto;padding:24px 16px;z-index:50;border-right:1px solid #333}
+.studio .brand,.studio nav a,.logout,.desk>header,.overview section a{display:flex;align-items:center;gap:14px}
+.studio .brand{padding-left:14px;justify-content:space-between}
+.studio nav small{display:block;font-size:10px;letter-spacing:.14em;color:#aaa;margin:30px 14px 9px}
+.studio nav a,.logout{font-size:15px;padding:12px 14px;color:#ccc;border-radius:12px}
+.studio nav a:hover,.logout:hover,.overview section a:hover{color:var(--orange)}
+.studio nav a[aria-current]{background:var(--orange);color:#151515;font-weight:650}
+.studio nav{margin-bottom:32px}
+.logout{margin-top:auto}
+.desk{margin-left:245px}
+.desk>header{background:#151515ee;padding:22px 4%;border-bottom:1px solid #333;font-size:14px;color:#aaa;justify-content:space-between}
+.desk>header b,.desk>header a{color:#f8f7f2}
+.desk>header button,.studio .brand button{display:none}
+.desk main{padding:4%;max-width:1550px;margin:auto}
+.desk main :is(input,textarea,select){color-scheme:dark;accent-color:#ff7339}
+.desk main :is(input,textarea,select):focus{border-color:var(--orange)}
+.desk main table{font-size:14px}
+.desk main th{font-weight:600;letter-spacing:.025em}
+.desk main tbody tr:hover{background:#ffffff05}
+.overview h1 span,.overview small{color:var(--orange)}
+.metrics,.columns{display:grid;gap:18px;margin-top:32px;grid-template-columns:repeat(3,1fr)}
+.metrics a,.columns section{border-radius:22px;padding:26px;background:#202020;border:1px solid #353535}
+.metrics a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px}
+.metrics a:first-child{background:var(--orange);color:#151515}
+.metrics a:first-child small{color:#151515}
+.metrics strong{font-size:48px;letter-spacing:-.06em;grid-column:1/3}
+.metrics a:hover{border-color:var(--orange)}
+.columns{grid-template-columns:1.6fr 1fr}
+.columns h2{font-weight:600;letter-spacing:-.04em;font-size:24px;margin-bottom:24px}
+.columns a{padding:16px 0;border-top:1px solid #383838;font-size:15px;flex-wrap:wrap}
+.columns a span{color:#bfbfbf}
+.columns a svg,.columns a small{margin-left:auto}
+@media(max-width:1050px){
+.studio aside{display:none}
+.studio aside.shown,.studio .brand button,.desk>header button{display:flex}
+.shade{position:fixed;inset:0;background:#0009;z-index:40}
+.desk{margin:0}
+}
+@media(max-width:760px){
+.login,.metrics,.columns{grid-template-columns:1fr}
+.login .cover{display:none}
+.desk>header{font-size:12px}
+.metrics a,.columns section{padding:18px}
+.metrics strong{font-size:32px}
+.metrics{gap:10px}
+}

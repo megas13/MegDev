@@ -1,0 +1,15 @@
+.container{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
+.heading .eyebrow{color:#c83d00;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:24px}
+.paymentTabs{min-width:0;background:white;border-radius:28px;padding:clamp(20px,3vw,56px)}
+.paymentTabs .paymentTabList{display:flex;gap:6px;background:#edece6;padding:5px;width:100%;border-radius:30px;height:auto}
+.paymentTabList .paymentTab{display:flex;justify-content:center;gap:6px;align-items:center;border-radius:30px;padding:12px 7px;color:#151513;flex:1;background:transparent;font-size:clamp(12px,1vw,16px)}
+.paymentTabList .paymentTab[data-state=active]{background:#151513;color:white}
+.paymentCard{padding-top:28px}
+.paymentCard .paymentIcon{width:50px;height:50px;color:#ff570f;margin-bottom:16px}
+.paymentCard .paymentDescription,.paymentCard .paymentNote{font-size:16px;margin:16px 0}
+.paymentCard .pill{display:inline-flex;gap:15px;padding:15px 20px;border-radius:32px;background:#151513;color:white}
+.paymentLogos,.iban{display:flex;align-items:center;gap:16px;margin-top:24px;flex-wrap:wrap}
+.iban{padding:15px;background:#f8f7f2;overflow-wrap:anywhere;justify-content:space-between}
+@media(max-width:900px){.container{grid-template-columns:1fr}}
+
+.heading h1{font-size:clamp(46px,6.4vw,102px);white-space:normal}

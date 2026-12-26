@@ -1,3 +1,4 @@
+import {isAdminRequest, unauthorized} from "@/lib/admin-auth"
 import { NextResponse } from "next/server"
 import { adminRequest } from "@/lib/nhost"
 import { GET_PORTFOLIOS, CREATE_PORTFOLIO } from "@/lib/nhost-graphql"
@@ -19,6 +20,7 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  if(!(await isAdminRequest()))return unauthorized()
   try {
     const body = await req.json()
     const data = await adminRequest(CREATE_PORTFOLIO, {

@@ -1,9 +1,11 @@
+import {isAdminRequest, unauthorized} from "@/lib/admin-auth"
 import { NextResponse } from "next/server"
 import { adminRequest } from "@/lib/nhost"
 import { GET_PROJECTS, CREATE_PROJECT } from "@/lib/nhost-graphql"
 import crypto from "node:crypto"
 
 export async function GET() {
+  if(!(await isAdminRequest()))return unauthorized()
   try {
     const data = await adminRequest(GET_PROJECTS)
     return NextResponse.json(data?.projects ?? [])
@@ -13,9 +15,10 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  if(!(await isAdminRequest()))return unauthorized()
   try {
     const body = await req.json()
-    const token = crypto.randomUUID().split("-").slice(0, 2).join("") + Date.now().toString(36)
+    const token = crypto.randomUUID()
     
     // Set a default 60-day target timeline
     const targetDate = new Date()
@@ -26,17 +29,14 @@ export async function POST(req: Request) {
       target_date: targetDate.toISOString().split("T")[0],
       health: "good",
       preview_url: "",
-      tech_stack: ["Next.js", "TailwindCSS", "PostgreSQL"],
+      tech_stack: [],
       roadmap: [
-        { name: "Planlama & UI/UX Tasarım", progress: "100%", status: "done" },
+        { name: "Planlama & UI/UX Tasarım", progress: "0%", status: "pending" },
         { name: "Veritabanı Mimari & Backend API", progress: "0%", status: "pending" },
         { name: "Frontend Geliştirme & Entegrasyonlar", progress: "0%", status: "pending" },
         { name: "Kapsamlı Test & Canlıya Alım", progress: "0%", status: "pending" }
       ],
-      tasks: [
-        { title: "Veritabanı Şeması Tasarımı ve PostgreSQL Migration", category: "Backend", status: "todo", assignee: "Can Y.", priority: "Yüksek" },
-        { title: "Kullanıcı Arayüzü UI/UX Figma Taslaklarının Kodlanması", category: "Tasarım", status: "todo", assignee: "Elif Ö.", priority: "Orta" }
-      ]
+      tasks: []
     })
 
     const data = await adminRequest(CREATE_PROJECT, {

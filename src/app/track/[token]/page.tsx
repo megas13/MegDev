@@ -93,7 +93,7 @@ export default function TrackPage() {
   const chatContainerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (!token) return
+    if (!token || !ndaStatus?.accepted) return
     fetch(`/api/track/${token}`)
       .then((r) => r.json())
       .then((data) => {
@@ -109,7 +109,7 @@ export default function TrackPage() {
         setError("Bağlantı hatası")
         setLoading(false)
       })
-  }, [token])
+  }, [token,ndaStatus])
 
   useEffect(() => {
     if (ndaStatus && !ndaStatus.accepted) {
@@ -126,6 +126,7 @@ export default function TrackPage() {
         setNdaStatus(data)
       })
       .catch((ndaError) => {
+          setLoading(false)
         setError(ndaError instanceof Error ? ndaError.message : "Gizlilik sözleşmesi yüklenemedi")
       })
       .finally(() => setNdaLoading(false))
@@ -237,26 +238,14 @@ export default function TrackPage() {
   const healthKey = (advancedConfig.health || (project.status === "iptal" ? "at_risk" : project.status === "tamamlandı" ? "excellent" : "good")) as keyof typeof HEALTH_CONFIG
   const health = HEALTH_CONFIG[healthKey] || HEALTH_CONFIG.good
 
-  const previewUrl = advancedConfig.preview_url || ""
-  const techStack = advancedConfig.tech_stack || ["Next.js", "TailwindCSS", "PostgreSQL", "Framer Motion"]
+  const previewUrl = /^https?:\/\//i.test(advancedConfig.preview_url||"") ? advancedConfig.preview_url : ""
+  const techStack = advancedConfig.tech_stack || []
 
   const status = STATUS_CONFIG[project.status as keyof typeof STATUS_CONFIG] || STATUS_CONFIG.beklemede
   const StatusIcon = status.icon
 
-  const roadmap = advancedConfig.roadmap || [
-    { name: "Planlama & UI/UX Tasarım", progress: "100%", status: "done" },
-    { name: "Veritabanı Mimari & Backend API", progress: ["beklemede", "inceleniyor"].includes(project.status) ? "0%" : "100%", status: ["beklemede", "inceleniyor"].includes(project.status) ? "pending" : "done" },
-    { name: "Frontend Geliştirme & Entegrasyonlar", progress: project.status === "tamamlandı" ? "100%" : (project.status === "çalışılıyor" ? "65%" : "0%"), status: project.status === "tamamlandı" ? "done" : (project.status === "çalışılıyor" ? "active" : "pending") },
-    { name: "Kapsamlı Test & Canlıya Alım", progress: project.status === "tamamlandı" ? "100%" : "0%", status: project.status === "tamamlandı" ? "done" : "pending" }
-  ]
-
-  const tasks = advancedConfig.tasks || [
-    { title: "Veritabanı Şeması Tasarımı ve PostgreSQL Migration", category: "Veritabanı", status: ["beklemede", "inceleniyor"].includes(project.status) ? "todo" : "done", assignee: "Can Y.", priority: "Yüksek" },
-    { title: "Kullanıcı Arayüzü UI/UX Figma Taslaklarının Kodlanması", category: "Tasarım", status: "done", assignee: "Elif Ö.", priority: "Orta" },
-    { title: "Admin Yönetim Modülü ve İstatistik Ekranı", category: "Geliştirme", status: project.status === "tamamlandı" ? "done" : (project.status === "çalışılıyor" ? "doing" : "todo"), assignee: "Can Y.", priority: "Yüksek" },
-    { title: "Ödeme Entegrasyonu ve Test Ödemeleri Akışı", category: "Entegrasyon", status: project.status === "tamamlandı" ? "done" : "todo", assignee: "Zeynep K.", priority: "Kritik" },
-    { title: "SEO Uyumlu Meta Etiket Yapılandırması ve Site Haritası", category: "SEO", status: project.status === "tamamlandı" ? "done" : "todo", assignee: "Elif Ö.", priority: "Düşük" }
-  ]
+  const roadmap = advancedConfig.roadmap || []
+  const tasks = advancedConfig.tasks || []
 
   // Calculate project percentage progress based on roadmap milestones
   const progressPercent = (() => {
@@ -406,7 +395,7 @@ export default function TrackPage() {
                             {/* Status Bullet Icon */}
                             <div className="absolute -left-[35px] top-0.5 bg-background p-1 rounded-full">
                               {step.status === "done" && (
-                                <div className="w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center border border-primary/45 shadow-[0_0_10px_rgba(215,255,67,0.2)]">
+                                <div className="w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center border border-primary/45 shadow-[0_0_10px_rgba(255,115,57,0.2)]">
                                   <CheckCircle className="w-3.5 h-3.5 text-primary" />
                                 </div>
                               )}
@@ -449,7 +438,7 @@ export default function TrackPage() {
                     <div className="sharp-panel noise-panel rounded-xl p-5 border border-white/5">
                       <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-bold block mb-4"><T>{"Proje Temsilciniz"}</T></span>
                       <div className="flex items-center gap-3.5">
-                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center text-background font-black text-sm shadow-[0_0_20px_rgba(215,255,67,0.15)]">
+                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center text-background font-black text-sm shadow-[0_0_20px_rgba(255,115,57,0.15)]">
                           <T>{"ED"}</T></div>
                         <div>
                           <h4 className="text-sm font-bold text-foreground"><T>{"Emre Dargaç"}</T></h4>

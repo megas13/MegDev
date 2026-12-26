@@ -105,63 +105,6 @@ export const services = [
   },
 ]
 
-export const portfolioItems = [
-  {
-    id: 1,
-    title: "FinTech Bankacılık Platformu",
-    description:
-      "Gerçek zamanlı işlem takibi ve yapay zeka destekli harcama analizi sunan dijital finans platformu.",
-    technologies: ["Next.js", "Node.js", "PostgreSQL", "TensorFlow"],
-    image: "/images/portfolio-1.jpg",
-    category: "Finans",
-  },
-  {
-    id: 2,
-    title: "Moda E-Ticaret Deneyimi",
-    description:
-      "Kişiselleştirilmiş öneriler ve hızlı ödeme akışıyla hazırlanan premium e-ticaret platformu.",
-    technologies: ["React", "Python", "MongoDB", "Redis"],
-    image: "/images/portfolio-2.jpg",
-    category: "E-Ticaret",
-  },
-  {
-    id: 3,
-    title: "Sağlık Yönetim Sistemi",
-    description:
-      "Online randevu, hasta takibi ve e-reçete modülleriyle çalışan klinik yönetim sistemi.",
-    technologies: ["Vue.js", "Django", "PostgreSQL", "Docker"],
-    image: "/images/portfolio-3.jpg",
-    category: "Sağlık",
-  },
-  {
-    id: 4,
-    title: "Akıllı Lojistik Platformu",
-    description:
-      "Filo ekipleri için rota optimizasyonu, canlı takip ve operasyon raporları sunan platform.",
-    technologies: ["Next.js", "Go", "TimescaleDB", "AI"],
-    image: "/images/portfolio-4.jpg",
-    category: "Lojistik",
-  },
-  {
-    id: 5,
-    title: "Kurumsal İletişim Uygulaması",
-    description:
-      "Büyük ekipler için uçtan uca şifreli mesajlaşma ve iş birliği deneyimi.",
-    technologies: ["React Native", "Node.js", "WebRTC", "AES"],
-    image: "/images/portfolio-5.jpg",
-    category: "İletişim",
-  },
-  {
-    id: 6,
-    title: "Eğitim Teknolojileri Platformu",
-    description:
-      "Canlı ders, sınav sistemi ve kişiselleştirilmiş öğrenme akışlarını bir araya getiren ürün.",
-    technologies: ["Next.js", "FastAPI", "Redis", "AI/ML"],
-    image: "/images/portfolio-6.jpg",
-    category: "Eğitim",
-  },
-]
-
 export const processes = [
   { id: 1, title: "Analiz", description: "Hedefleri, kullanıcıları ve teknik gereksinimleri netleştiriyoruz.", icon: "Search", color: "from-lime-300 to-teal-300" },
   { id: 2, title: "Tasarım", description: "Akışları, ekranları ve ürün hissini hızlı prototiplerle görünür hale getiriyoruz.", icon: "Palette", color: "from-orange-500 to-rose-500" },
@@ -171,11 +114,7 @@ export const processes = [
   { id: 6, title: "Destek", description: "Teslim sonrası bakım, geliştirme ve teknik destek sürecini sürdürüyoruz.", icon: "Headset", color: "from-zinc-200 to-lime-300" },
 ]
 
-export const testimonials = [
-  { id: 1, name: "Ahmet Yılmaz", role: "CEO, TechCorp", content: "Meg Dev, karmaşık bir fikri anlaşılır bir ürüne dönüştürdü. Süreç boyunca net ve hızlı ilerledik.", rating: 5 },
-  { id: 2, name: "Ayşe Demir", role: "CTO, DigitalAge", content: "Yapay zeka entegrasyonunda hem teknik kaliteyi hem de iş hedefini iyi dengelediler.", rating: 5 },
-  { id: 3, name: "Mehmet Kaya", role: "Kurucu, StartUpX", content: "MVP sürecimiz beklediğimizden daha kontrollü ilerledi ve ürünü zamanında yayına aldık.", rating: 5 },
-]
+export const testimonials: {id:number;name:string;role:string;content:string;rating:number}[]=[]
 
 export const faqs = [
   { id: 1, question: "Proje süresi ne kadar sürer?", answer: "Kapsama göre değişir. Kurumsal web siteleri genellikle 4-8 hafta, e-ticaret ve özel yazılım projeleri ise 8-16 hafta aralığında planlanır." },
@@ -192,12 +131,7 @@ export const blogPosts = [
   { id: 3, title: "Mobil Uygulamada Başarı İçin 5 Nokta", excerpt: "Hızlı, anlaşılır ve sürdürülebilir mobil ürünler için dikkat edilmesi gerekenler.", date: "10 Şubat 2026", author: "Meg Dev Ekibi", category: "Mobil", image: "/images/blog-3.jpg" },
 ]
 
-export const stats = [
-  { id: 1, value: "150+", label: "Tamamlanan Proje" },
-  { id: 2, value: "50+", label: "Mutlu Müşteri" },
-  { id: 3, value: "5+", label: "Yıllık Deneyim" },
-  { id: 4, value: "%98", label: "Müşteri Memnuniyeti" },
-]
+export const stats: {id:number;value:string;label:string}[]=[]
 
 export const teamMembers = [
   { id: 1, name: "Mehmet Emin", role: "CEO & Kurucu", bio: "10+ yıllık yazılım deneyimiyle ürün stratejisi ve proje yönetimi tarafına liderlik eder.", image: "/images/team-1.jpg" },

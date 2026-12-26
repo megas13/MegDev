@@ -1,3 +1,4 @@
+import {isAdminRequest, unauthorized} from "@/lib/admin-auth"
 import { NextResponse } from "next/server"
 import { adminRequest } from "@/lib/nhost"
 import { GET_BLOGS, CREATE_BLOG } from "@/lib/nhost-graphql"
@@ -5,13 +6,15 @@ import { GET_BLOGS, CREATE_BLOG } from "@/lib/nhost-graphql"
 export async function GET() {
   try {
     const data = await adminRequest(GET_BLOGS)
-    return NextResponse.json(data?.blog_posts ?? [])
+    const posts=data?.blog_posts ?? []
+    return NextResponse.json(await isAdminRequest()?posts:posts.filter((post:{published:boolean})=>post.published),{headers:{"Cache-Control":"private, no-store"}})
   } catch (e) {
     return NextResponse.json({ error: String(e) }, { status: 500 })
   }
 }
 
 export async function POST(req: Request) {
+  if(!(await isAdminRequest()))return unauthorized()
   try {
     const body = await req.json()
     const data = await adminRequest(CREATE_BLOG, {

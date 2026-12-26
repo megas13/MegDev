@@ -29,8 +29,10 @@ export async function GET(
     )
   }
 
+  if(!/^image\/(jpeg|png|gif|avif|webp)(;|$)/i.test(response.headers.get("Content-Type")||""))return new NextResponse(null,{status:415})
   return new NextResponse(response.body, {
     headers: {
+      "X-Content-Type-Options":"nosniff",
       "Content-Type": response.headers.get("Content-Type") || "application/octet-stream",
       "Cache-Control": "public, max-age=3600, s-maxage=86400",
     },

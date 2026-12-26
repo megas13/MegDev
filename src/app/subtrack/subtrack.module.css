@@ -1,7 +1,7 @@
 .page {
-  --blue: #d7ff43;
-  --blue-bright: #e4ff84;
-  --cyan: #d7ff43;
+  --blue: #ff570f;
+  --blue-bright: #ff7339;
+  --cyan: #ff570f;
   --navy: #10130e;
   position: relative;
   isolation: isolate;
@@ -813,12 +813,27 @@
 .copy h1,.sectionHeading h2,.ctaSection h2 { font-family:var(--font-sans); font-weight:550; letter-spacing:-.055em; }
 .copy h1 span { background:none; color:var(--primary); -webkit-text-fill-color:currentColor; }
 .primaryButton { border-radius:8px; background:var(--primary); color:#0a0a0a; box-shadow:none; }
-.primaryButton:hover { box-shadow:none; background:#e4ff84; }
+.primaryButton:hover { box-shadow:none; background:#ff7339; }
 .secondaryButton { border-radius:999px; background:#ffffff08; border-color:#ffffff35; color:#ddd; }
 .ctaIcon,.brandIcon { color:#10130e; background:var(--primary); }
 .featureCard { background:var(--site-card); border-color:var(--site-border); }
 .featureCard:hover { background:#ffffff08; border-color:#ffffff40; }
-.featureIcon { color:var(--primary); background:#d7ff430d; }
+.featureIcon { color:var(--primary); background:#ff570f0d; }
 .metrics { background:var(--site-card); border-color:var(--site-border); }
 .ctaSection { background:var(--site-card); border-color:var(--site-border); }
 .phoneGlow { opacity:.12; }
+.page{background:#f8f7f2;color:#151513;--primary:#ff570f;--blue:#ff570f;--cyan:#ff570f;--blue-bright:#ff7339}
+.hero{padding-top:5vw;min-height:0}
+.copy h1,.sectionHeading h2,.featureCard h3,.metrics strong,.brandPill{color:#151513;font-family:inherit;font-weight:700}
+.copy h1{font-size:clamp(38px,6vw,98px)}
+.brandPill,.secondaryButton{border-color:#ccc;color:#151513}
+.lead,.metrics span,.featureCard p,.sectionHeading p,.secondaryButton:hover{color:#52524e}
+.featureCard,.metrics,.featureCard:hover{background:white;border-color:#e3e1da}
+.primaryButton,.primaryButton:hover{background:#151513;color:white;border-radius:50px}
+.ctaSection{color:white;background:#151513}
+.ctaSection .primaryButton{background:#ff7339;color:#151513}
+
+.visual{color:#fff}
+.trustRow,.trustRow svg{color:#555}
+.floatingCard{background:#222e}
+@media(min-width:1000px){.hero{padding-inline:6.5vw}.visual{scale:.88}.heroContent{gap:3vw}.copy h1{font-size:min(5.7vw,98px)}}

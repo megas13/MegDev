@@ -1,10 +1,10 @@
 import type { Metadata } from "next"
 import Script from "next/script"
 import "./globals.css"
-import { Header } from "@/components/layout/header"
-import { Footer } from "@/components/layout/footer"
-import { WhatsAppButton } from "@/components/layout/whatsapp-button"
-import { ThemeCustomizer } from "@/components/layout/theme-customizer"
+
+
+
+
 import { SiteFrame } from "@/components/layout/site-frame"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
@@ -14,13 +14,13 @@ import { getLanguage, localizeMetadata } from "@/lib/i18n/server"
 const sourceMetadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://megdev.com.tr"),
   title: {
-    default: "Meg Dev | Yazılım Geliştirme ve Dijital Çözümler",
-    template: "%s | Meg Dev",
+    default: "MegDev | Kreatif Dijital Ajans",
+    template: "%s | MegDev",
   },
   description:
-    "Web siteleri, mobil uygulamalar, yapay zeka çözümleri ve özel yazılım projeleri geliştiriyoruz. İşletmenizi geleceğe taşıyan yenilikçi yazılım çözümleri.",
+    "Web tasarımı, reklam yönetimi ve yazılımla markanızı doğru kitleyle buluşturuyoruz.",
   keywords: [
-    "yazılım şirketi",
+    "dijital ajans", "reklam yönetimi", "web tasarımı", "sosyal medya yönetimi",
     "web geliştirme",
     "web sitesi",
     "mobil uygulama",
@@ -40,13 +40,13 @@ const sourceMetadata: Metadata = {
     telephone: false,
   },
   icons: {
-    icon: "/favicon.png",
+    icon: "/icon.svg",
     apple: "/megdevicon.png",
   },
   openGraph: {
-    title: "Meg Dev | Yazılım Geliştirme ve Dijital Çözümler",
+    title: "MegDev | Kreatif Dijital Ajans",
     description:
-      "Web siteleri, mobil uygulamalar, yapay zeka çözümleri ve özel yazılım projeleri geliştiriyoruz. İşletmenizi geleceğe taşıyan yenilikçi yazılım çözümleri.",
+      "Web tasarımı, reklam yönetimi ve yazılımla markanızı doğru kitleyle buluşturuyoruz.",
     url: "https://megdev.com.tr",
     siteName: "Meg Dev",
     images: [
@@ -61,9 +61,9 @@ const sourceMetadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Meg Dev | Yazılım Geliştirme ve Dijital Çözümler",
-    description: "Web siteleri, mobil uygulamalar ve özel yazılım projeleri.",
-    images: ["/megdevicon.png"],
+    title: "MegDev | Kreatif Dijital Ajans",
+    description: "Web tasarımı, reklam yönetimi ve yazılım.",
+    images: ["/og-image.png"],
     creator: "@megdev",
   },
   robots: {
@@ -93,7 +93,7 @@ export default async function RootLayout({
   return (
     <html lang={locale} className="h-full antialiased dark">
       <head>
-        <meta name="theme-color" content="#10130e" />
+        <meta name="theme-color" content="#f8f7f2" />
         <meta name="google-site-verification" content="21Co6j1h-UaDjB7Jrj-Y2509q5285ToFPx7VkHAe8H4" />
         <script
           type="application/ld+json"
@@ -103,7 +103,7 @@ export default async function RootLayout({
               "@type": "Organization",
               name: "Meg Dev",
               url: process.env.NEXT_PUBLIC_APP_URL || "https://megdev.com.tr",
-              logo: "/megdevicon.png",
+              logo: new URL("/icon.svg",process.env.NEXT_PUBLIC_APP_URL || "https://megdev.com.tr").toString(),
               email: "destek@megdev.info",
               telephone: "+905379830414",
               address: {
@@ -130,14 +130,14 @@ export default async function RootLayout({
               "@type": "WebSite",
               name: "Meg Dev",
               url: process.env.NEXT_PUBLIC_APP_URL || "https://megdev.com.tr",
-              description: t("Web siteleri, mobil uygulamalar, yapay zeka çözümleri ve özel yazılım projeleri geliştiriyoruz."),
+              description: t("Web tasarımı, reklam yönetimi ve yazılımla markanızı doğru kitleyle buluşturuyoruz."),
               inLanguage: locale,
             }),
           }}
         />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
-        <Script id="meta-pixel" strategy="afterInteractive">
+        {process.env.NODE_ENV==="production" && <><Script id="meta-pixel" strategy="afterInteractive">
           {`
             !function(f,b,e,v,n,t,s)
             {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -160,14 +160,8 @@ export default async function RootLayout({
             src="https://www.facebook.com/tr?id=1613898910331703&ev=PageView&noscript=1"
             alt=""
           />
-        </noscript>
-        <LanguageProvider locale={locale} dictionary={dictionary}><SiteFrame>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <WhatsAppButton />
-          <ThemeCustomizer />
-        </SiteFrame></LanguageProvider>
+        </noscript></>}
+        <LanguageProvider locale={locale} dictionary={dictionary}><SiteFrame>{children}</SiteFrame></LanguageProvider>
         <Analytics />
         <SpeedInsights />
       </body>

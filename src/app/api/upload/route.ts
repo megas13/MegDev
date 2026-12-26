@@ -1,3 +1,4 @@
+import {isAdminRequest, unauthorized} from "@/lib/admin-auth"
 import { NextResponse } from "next/server"
 
 const NHOST_STORAGE_URL =
@@ -5,6 +6,7 @@ const NHOST_STORAGE_URL =
 const NHOST_ADMIN_SECRET = process.env.NHOST_ADMIN_SECRET!
 
 export async function POST(req: Request) {
+  if(!(await isAdminRequest()))return unauthorized()
   try {
     const formData = await req.formData()
     const file = formData.get("file") as File | null
@@ -14,7 +16,7 @@ export async function POST(req: Request) {
     }
 
     // Validate file type
-    if (!file.type.startsWith("image/")) {
+    if (!["image/jpeg","image/png","image/webp","image/avif","image/gif"].includes(file.type)) {
       return NextResponse.json(
         { error: "Sadece görsel dosyaları yüklenebilir" },
         { status: 400 }

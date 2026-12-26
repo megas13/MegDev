@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next'
-import { services } from '@/constants'
+import { catalog } from '@/components/agency/catalog'
 import { locales, localizedHref } from '@/lib/i18n/config'
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -20,7 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const pages = [
     ...routes,
-    ...services.map((service) => ({
+    ...["downloads","subtrack","subtrack-gizlilik-sozlesmesi","subtrack-hesap-silme"].map(slug=>({url:baseUrl+"/"+slug})),
+    ...catalog.map((service) => ({
       url: `${baseUrl}/services/${service.slug}`,
       lastModified: new Date(),
       changeFrequency: 'monthly' as const,

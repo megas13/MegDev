@@ -135,11 +135,11 @@ export function GlassCube() {
       headline.height = Math.round(height*dpr)
       const ctx = headline.getContext("2d")!
       ctx.scale(dpr,dpr)
-      ctx.fillStyle = "#12160f"
+      ctx.fillStyle = "#151513"
       ctx.fillRect(0,0,width,height)
       const glow = ctx.createRadialGradient(width*.53,height*.43,0,width*.53,height*.43,width*.55)
-      glow.addColorStop(0,"rgba(130,165,35,0.18)")
-      glow.addColorStop(1,"rgba(18,22,15,0)")
+      glow.addColorStop(0,"rgba(255,87,15,0.18)")
+      glow.addColorStop(1,"rgba(21,21,19,0)")
       ctx.fillStyle = glow
       ctx.fillRect(0,0,width,height)
       const words = ["MEG", "DEV"]
@@ -151,7 +151,7 @@ export function GlassCube() {
       ctx.textAlign = "center"
       ctx.textBaseline = "middle"
       words.forEach((word,index) => {
-        ctx.fillStyle = index ? "#d7ff43" : "#f7f3ea"
+        ctx.fillStyle = index ? "#ff570f" : "#f7f3ea"
         ctx.fillText(word,width*.5,height*.5+(index-.5)*fontSize*1.05)
       })
       texture.needsUpdate = true

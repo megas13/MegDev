@@ -1,3 +1,4 @@
+import {isAdminRequest, unauthorized} from "@/lib/admin-auth"
 import { NextResponse } from "next/server"
 import { adminRequest } from "@/lib/nhost"
 import { GET_PORTFOLIO, UPDATE_PORTFOLIO, DELETE_PORTFOLIO } from "@/lib/nhost-graphql"
@@ -14,6 +15,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
 }
 
 export async function PUT(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  if(!(await isAdminRequest()))return unauthorized()
   const { id } = await params
   try {
     const body = await req.json()
@@ -35,6 +37,7 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
 }
 
 export async function DELETE(_: Request, { params }: { params: Promise<{ id: string }> }) {
+  if(!(await isAdminRequest()))return unauthorized()
   const { id } = await params
   try {
     await adminRequest(DELETE_PORTFOLIO, { id })
