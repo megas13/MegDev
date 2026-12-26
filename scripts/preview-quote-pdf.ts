@@ -44,8 +44,9 @@ async function main() {
   for (const [name, quote] of Object.entries(variants)) {
     const bytes = await createQuotePdf(quote)
     const doc = await PDFDocument.load(bytes)
-    assert.equal(doc.getAuthor(), "Meg Dev")
-    assert.ok(doc.getPageCount() >= 2)
+    assert.equal(doc.getAuthor(), "MegDev")
+    if (name === "megdev-teklif") assert.equal(doc.getPageCount(), 1)
+    else assert.ok(doc.getPageCount() >= 2)
     await writeFile(`tmp/pdfs/${name}.pdf`, bytes)
     console.log(`${name}: ${doc.getPageCount()} pages, ${bytes.length} bytes`)
   }
