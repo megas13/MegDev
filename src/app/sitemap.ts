@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next"
-import { services } from "@/constants"
+import { catalog as services } from "@/components/agency/catalog"
 import { locales, localizedHref, type Locale } from "@/lib/i18n/config"
 import { SITE_URL } from "@/lib/seo"
 

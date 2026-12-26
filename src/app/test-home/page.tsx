@@ -1,5 +1,6 @@
 "use client"
 
+import {notFound} from "next/navigation"
 import { T, LocalizedElement } from "@/components/i18n/text"
 import { useState } from "react"
 import Link from "@/components/i18n/link"
@@ -58,6 +59,7 @@ const reveal = {
 }
 
 export default function TestHomePage() {
+  if(process.env.NODE_ENV!=="development")notFound()
   const [openFaq, setOpenFaq] = useState<number | null>(0)
 
   return (

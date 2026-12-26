@@ -116,7 +116,7 @@ function ImageDropZone({
 
   return (
     <div className="space-y-3">
-      <label className="text-xs font-semibold text-[#817b70] uppercase tracking-wider">
+      <label className="text-xs font-semibold text-[#aba9a3] uppercase tracking-wider">
         <T>{"Proje Görseli"}</T></label>
 
       {/* Preview or Drop Zone */}
@@ -157,14 +157,14 @@ function ImageDropZone({
           className={cn(
             "relative cursor-pointer rounded-2xl border-2 border-dashed transition-all duration-300 flex flex-col items-center justify-center gap-4 py-10",
             isDragging
-              ? "border-[#d7ff43] bg-[#d7ff43]/5 scale-[1.01]"
+              ? "border-[#ff7339] bg-[#ff7339]/5 scale-[1.01]"
               : "border-white/15 bg-white/[0.02] hover:border-white/30 hover:bg-white/[0.04]"
           )}
         >
           {uploading ? (
             <>
-              <div className="w-12 h-12 rounded-2xl bg-[#d7ff43]/10 flex items-center justify-center">
-                <Loader2 className="w-6 h-6 text-[#d7ff43] animate-spin" />
+              <div className="w-12 h-12 rounded-2xl bg-[#ff7339]/10 flex items-center justify-center">
+                <Loader2 className="w-6 h-6 text-[#ff7339] animate-spin" />
               </div>
               <p className="text-sm text-[#b8afa1]"><T>{"Yükleniyor..."}</T></p>
             </>
@@ -173,13 +173,13 @@ function ImageDropZone({
               <div
                 className={cn(
                   "w-14 h-14 rounded-2xl flex items-center justify-center transition-all",
-                  isDragging ? "bg-[#d7ff43]/20" : "bg-white/5"
+                  isDragging ? "bg-[#ff7339]/20" : "bg-white/5"
                 )}
               >
                 <ImageIcon
                   className={cn(
                     "w-7 h-7 transition-all",
-                    isDragging ? "text-[#d7ff43]" : "text-[#817b70]"
+                    isDragging ? "text-[#ff7339]" : "text-[#aba9a3]"
                   )}
                 />
               </div>
@@ -187,14 +187,14 @@ function ImageDropZone({
                 <p className="text-sm font-medium text-[#f7f3ea]">
                   <T>{isDragging ? "Bırak!" : "Görsel sürükle ya da tıkla"}</T>
                 </p>
-                <p className="text-xs text-[#817b70] mt-1">
+                <p className="text-xs text-[#aba9a3] mt-1">
                   <T>{"PNG, JPG, WEBP — max 10MB"}</T></p>
               </div>
             </>
           )}
 
           {isDragging && (
-            <div className="absolute inset-0 rounded-2xl bg-[#d7ff43]/5 border-2 border-[#d7ff43] pointer-events-none" />
+            <div className="absolute inset-0 rounded-2xl bg-[#ff7339]/5 border-2 border-[#ff7339] pointer-events-none" />
           )}
         </div>
       )}
@@ -205,7 +205,7 @@ function ImageDropZone({
         placeholder="ya da görsel URL yapıştır…"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-[#f7f3ea] placeholder:text-[#4a4540] focus:outline-none focus:border-[#d7ff43]/50 transition-all"
+        className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-[#f7f3ea] placeholder:text-[#4a4540] focus:outline-none focus:border-[#ff7339]/50 transition-all"
       />
 
       <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={handleFile} />
@@ -236,7 +236,7 @@ function Field({
 }) {
   return (
     <div className="space-y-1.5">
-      <label className="text-xs font-semibold text-[#817b70] uppercase tracking-wider">
+      <label className="text-xs font-semibold text-[#aba9a3] uppercase tracking-wider">
         <T>{label}</T>
       </label>
       <T>{children}</T>
@@ -245,7 +245,7 @@ function Field({
 }
 
 const inputCls =
-  "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-[#f7f3ea] placeholder:text-[#4a4540] focus:outline-none focus:border-[#d7ff43]/60 focus:bg-white/[0.07] transition-all"
+  "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-[#f7f3ea] placeholder:text-[#4a4540] focus:outline-none focus:border-[#ff7339]/60 focus:bg-white/[0.07] transition-all"
 
 // ─── Main Page ────────────────────────────────────────────────────────────────
 export default function AdminPortfolio() {
@@ -263,7 +263,8 @@ export default function AdminPortfolio() {
     setLoading(true)
     const res = await fetch("/api/portfolio")
     const data = await res.json()
-    setItems(Array.isArray(data) ? data : [])
+    if(!res.ok)alert("Portföy yüklenemedi. Bağlantıyı kontrol edin.")
+    else setItems(Array.isArray(data) ? data : [])
     setLoading(false)
   }
 
@@ -312,6 +313,7 @@ export default function AdminPortfolio() {
 
   const save = async () => {
     if (!form.title || !form.description) return
+    if(form.project_url&&!/^https?:\/\//i.test(form.project_url)){alert("Proje bağlantısı http veya https ile başlamalı.");return}
     setSaving(true)
     const body = {
       ...form,
@@ -327,6 +329,7 @@ export default function AdminPortfolio() {
       body: JSON.stringify(body),
     })
     setSaving(false)
+    if(!res.ok)alert("Proje kaydedilemedi. Lütfen tekrar deneyin.")
     if (res.ok) {
       closeForm()
       load()
@@ -345,13 +348,13 @@ export default function AdminPortfolio() {
       {/* Header */}
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-2xl font-black text-[#f7f3ea]"><T>{"Portföy"}</T></h1>
-          <p className="text-sm text-[#817b70] mt-0.5">
+          <h1 className="text-2xl font-bold text-[#f7f3ea]"><T>{"Portföy"}</T></h1>
+          <p className="text-sm text-[#aba9a3] mt-0.5">
             <T>{items.length}</T> <T>{"proje"}</T></p>
         </div>
         <button
           onClick={openNew}
-          className="flex items-center gap-2 bg-gradient-to-r from-[#d7ff43] to-[#39d0c2] text-[#10100d] px-5 py-2.5 rounded-xl text-sm font-bold transition-all hover:shadow-[0_0_30px_rgba(215,255,67,0.25)] hover:scale-[1.02] active:scale-[0.98]"
+          className="flex items-center gap-2 bg-[#ff7339] text-[#151515] px-5 py-2.5 rounded-xl text-sm font-bold transition-all hover:shadow-[0_0_30px_rgba(255,87,15,0.25)] hover:scale-[1.02] active:scale-[0.98]"
         >
           <Plus className="w-4 h-4" />
           <T>{"Yeni Proje"}</T></button>
@@ -370,14 +373,14 @@ export default function AdminPortfolio() {
             {/* Modal Header */}
             <div className="sticky top-0 z-10 flex items-center justify-between px-7 py-5 border-b border-white/8 bg-[#141310]/95 backdrop-blur-sm rounded-t-3xl">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#d7ff43]/20 to-[#39d0c2]/20 flex items-center justify-center border border-white/10">
-                  <Layers className="w-4 h-4 text-[#d7ff43]" />
+                <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#ff7339]/20 to-[#ff9454]/20 flex items-center justify-center border border-white/10">
+                  <Layers className="w-4 h-4 text-[#ff7339]" />
                 </div>
                 <div>
                   <h2 className="text-base font-bold text-[#f7f3ea]">
                     <T>{editing ? "Projeyi Düzenle" : "Yeni Proje Ekle"}</T>
                   </h2>
-                  <p className="text-xs text-[#817b70]">
+                  <p className="text-xs text-[#aba9a3]">
                     <T>{editing ? `#${editing.id.slice(0, 8)}` : "Portföyüne yeni bir proje ekle"}</T>
                   </p>
                 </div>
@@ -386,7 +389,7 @@ export default function AdminPortfolio() {
                 onClick={closeForm}
                 className="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all"
               >
-                <X className="w-4 h-4 text-[#817b70]" />
+                <X className="w-4 h-4 text-[#aba9a3]" />
               </button>
             </div>
 
@@ -444,8 +447,8 @@ export default function AdminPortfolio() {
                       className={cn(
                         "flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all",
                         form.category === cat
-                          ? "bg-[#d7ff43]/10 border-[#d7ff43]/40 text-[#d7ff43]"
-                          : "bg-white/5 border-white/10 text-[#817b70] hover:border-white/25 hover:text-[#f7f3ea]"
+                          ? "bg-[#ff7339]/10 border-[#ff7339]/40 text-[#ff7339]"
+                          : "bg-white/5 border-white/10 text-[#aba9a3] hover:border-white/25 hover:text-[#f7f3ea]"
                       )}
                     >
                       <Tag className="w-3 h-3" />
@@ -479,7 +482,7 @@ export default function AdminPortfolio() {
                       .map((tech, i) => (
                         <span
                           key={i}
-                          className="px-2.5 py-1 rounded-lg bg-[#39d0c2]/10 border border-[#39d0c2]/25 text-[#39d0c2] text-xs font-medium"
+                          className="px-2.5 py-1 rounded-lg bg-[#ff9454]/10 border border-[#ff9454]/25 text-[#ff9454] text-xs font-medium"
                         >
                           <T>{tech}</T>
                         </span>
@@ -509,7 +512,7 @@ export default function AdminPortfolio() {
                 className={cn(
                   "w-full flex items-center justify-between px-4 py-3.5 rounded-xl border transition-all",
                   form.featured
-                    ? "bg-[#d7ff43]/8 border-[#d7ff43]/30"
+                    ? "bg-[#ff7339]/8 border-[#ff7339]/30"
                     : "bg-white/[0.03] border-white/10 hover:border-white/20"
                 )}
               >
@@ -517,25 +520,25 @@ export default function AdminPortfolio() {
                   <Star
                     className={cn(
                       "w-4 h-4 transition-all",
-                      form.featured ? "text-[#d7ff43] fill-[#d7ff43]" : "text-[#817b70]"
+                      form.featured ? "text-[#ff7339] fill-[#ff7339]" : "text-[#aba9a3]"
                     )}
                   />
                   <div className="text-left">
-                    <p className={cn("text-sm font-semibold", form.featured ? "text-[#d7ff43]" : "text-[#f7f3ea]")}>
+                    <p className={cn("text-sm font-semibold", form.featured ? "text-[#ff7339]" : "text-[#f7f3ea]")}>
                       <T>{"Öne Çıkan Proje"}</T></p>
-                    <p className="text-xs text-[#817b70]"><T>{"Ana sayfada göster"}</T></p>
+                    <p className="text-xs text-[#aba9a3]"><T>{"Ana sayfada göster"}</T></p>
                   </div>
                 </div>
                 <div
                   className={cn(
                     "w-11 h-6 rounded-full relative transition-all duration-300",
-                    form.featured ? "bg-[#d7ff43]" : "bg-white/10"
+                    form.featured ? "bg-[#ff7339]" : "bg-white/10"
                   )}
                 >
                   <div
                     className={cn(
                       "absolute top-1 w-4 h-4 rounded-full transition-all duration-300",
-                      form.featured ? "left-6 bg-[#10100d]" : "left-1 bg-white/50"
+                      form.featured ? "left-6 bg-[#151515]" : "left-1 bg-white/50"
                     )}
                   />
                 </div>
@@ -551,7 +554,7 @@ export default function AdminPortfolio() {
                 <button
                   onClick={save}
                   disabled={saving || !form.title || !form.description}
-                  className="flex-[2] rounded-xl bg-gradient-to-r from-[#d7ff43] to-[#39d0c2] text-[#10100d] font-bold py-3.5 text-sm transition-all hover:shadow-[0_0_30px_rgba(215,255,67,0.2)] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="flex-[2] rounded-xl bg-[#ff7339] text-[#151515] font-bold py-3.5 text-sm transition-all hover:shadow-[0_0_30px_rgba(255,87,15,0.2)] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   <T>{saving ? (
                     <>
@@ -570,7 +573,7 @@ export default function AdminPortfolio() {
       {/* List */}
       {loading ? (
         <div className="flex items-center justify-center py-24">
-          <Loader2 className="h-8 w-8 border-[#d7ff43] text-[#d7ff43] animate-spin" />
+          <Loader2 className="h-8 w-8 border-[#ff7339] text-[#ff7339] animate-spin" />
         </div>
       ) : items.length === 0 ? (
         <div
@@ -578,10 +581,10 @@ export default function AdminPortfolio() {
           className="cursor-pointer text-center py-24 border-2 border-dashed border-white/10 rounded-3xl bg-white/[0.01] hover:border-white/20 hover:bg-white/[0.03] transition-all group"
         >
           <div className="w-16 h-16 rounded-2xl bg-white/5 group-hover:bg-white/8 flex items-center justify-center mx-auto mb-4 transition-all">
-            <Layers className="w-8 h-8 text-[#817b70]" />
+            <Layers className="w-8 h-8 text-[#aba9a3]" />
           </div>
           <p className="text-[#b8afa1] font-medium"><T>{"Henüz proje yok"}</T></p>
-          <p className="text-sm text-[#817b70] mt-1">
+          <p className="text-sm text-[#aba9a3] mt-1">
             <T>{"Tıkla veya + Yeni Proje butonuna bas"}</T></p>
         </div>
       ) : (
@@ -628,8 +631,8 @@ export default function AdminPortfolio() {
                 </div>
                 {/* Featured badge */}
                 {item.featured && (
-                  <div className="absolute top-2.5 left-2.5 flex items-center gap-1 bg-[#d7ff43]/90 text-[#10100d] text-[10px] font-black px-2 py-0.5 rounded-lg">
-                    <Star className="w-2.5 h-2.5 fill-[#10100d]" />
+                  <div className="absolute top-2.5 left-2.5 flex items-center gap-1 bg-[#ff7339]/90 text-[#151515] text-[10px] font-bold px-2 py-0.5 rounded-lg">
+                    <Star className="w-2.5 h-2.5 fill-[#151515]" />
                     <T>{"ÖNE ÇIKAN"}</T></div>
                 )}
               </div>
@@ -640,24 +643,24 @@ export default function AdminPortfolio() {
                   <p className="text-sm font-bold text-[#f7f3ea] leading-tight line-clamp-1">
                     <T>{item.title}</T>
                   </p>
-                  {item.project_url && (
+                  {item.project_url && /^https?:\/\//i.test(item.project_url) && (
                     <a
                       href={item.project_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="shrink-0 p-1 rounded-lg text-[#817b70] hover:text-[#39d0c2] transition-colors"
+                      className="shrink-0 p-1 rounded-lg text-[#aba9a3] hover:text-[#ff9454] transition-colors"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   )}
                 </div>
-                <p className="text-xs text-[#817b70] line-clamp-2 mb-3">
+                <p className="text-xs text-[#aba9a3] line-clamp-2 mb-3">
                   <T>{item.description}</T>
                 </p>
 
                 <div className="flex items-center justify-between">
                   {item.category && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-[#39d0c2]/10 text-[#39d0c2] border border-[#39d0c2]/20">
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-[#ff9454]/10 text-[#ff9454] border border-[#ff9454]/20">
                       <T>{item.category}</T>
                     </span>
                   )}
@@ -671,7 +674,7 @@ export default function AdminPortfolio() {
                     {item.technologies.slice(0, 3).map((tech, i) => (
                       <span
                         key={i}
-                        className="text-[10px] px-2 py-0.5 rounded-md bg-white/5 border border-white/8 text-[#817b70]"
+                        className="text-[10px] px-2 py-0.5 rounded-md bg-white/5 border border-white/8 text-[#aba9a3]"
                       >
                         <T>{tech}</T>
                       </span>

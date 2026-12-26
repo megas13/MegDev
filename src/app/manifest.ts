@@ -2,15 +2,15 @@ import type { MetadataRoute } from "next"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Meg Dev | Yazılım Geliştirme ve Dijital Çözümler",
-    short_name: "Meg Dev",
+    name: "MegDev | Kreatif Dijital Ajans",
+    short_name: "MegDev",
     description:
-      "Web siteleri, mobil uygulamalar, yapay zeka çözümleri ve özel yazılım projeleri geliştiren Kayseri merkezli yazılım şirketi.",
+      "Web tasarımı, reklam yönetimi ve yazılımla markanızı doğru kitleyle buluşturuyoruz.",
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: "#10130e",
-    theme_color: "#10130e",
+    background_color: "#f8f7f2",
+    theme_color: "#f8f7f2",
     lang: "tr",
     icons: [
       { src: "/favicon.png", sizes: "96x96", type: "image/png" },
@@ -18,3 +18,4 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
   }
 }
+

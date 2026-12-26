@@ -35,7 +35,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ password }),
     })
-    if (!res.ok) return "Hatalı şifre!"
+    if (!res.ok) return res.status===401?"Hatalı şifre!":(await res.json()).error
     localStorage.setItem("admin_token", "authenticated")
     setIsAuthenticated(true)
     return null

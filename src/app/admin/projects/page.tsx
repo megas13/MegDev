@@ -44,16 +44,16 @@ const STATUS_FLOW = [
 const STATUS_COLORS: Record<string, string> = {
   beklemede: "text-yellow-400 border-yellow-500/30 bg-yellow-500/10",
   inceleniyor: "text-blue-400 border-blue-500/30 bg-blue-500/10",
-  çalışılıyor: "text-[#39d0c2] border-[#39d0c2]/30 bg-[#39d0c2]/10",
-  tamamlandı: "text-[#d7ff43] border-[#d7ff43]/30 bg-[#d7ff43]/10",
+  çalışılıyor: "text-[#ff9454] border-[#ff9454]/30 bg-[#ff9454]/10",
+  tamamlandı: "text-[#ff7339] border-[#ff7339]/30 bg-[#ff7339]/10",
   iptal: "text-[#ff6b35] border-[#ff6b35]/30 bg-[#ff6b35]/10",
 }
 
 const STATUS_BORDER: Record<string, string> = {
   beklemede: "border-l-yellow-400",
   inceleniyor: "border-l-blue-400",
-  çalışılıyor: "border-l-[#39d0c2]",
-  tamamlandı: "border-l-[#d7ff43]",
+  çalışılıyor: "border-l-[#ff9454]",
+  tamamlandı: "border-l-[#ff7339]",
   iptal: "border-l-[#ff6b35]",
 }
 
@@ -230,15 +230,12 @@ export default function AdminProjects() {
         summary: parsed.summary
       })
       const defaultRoadmap = parsed.roadmap && parsed.roadmap.length > 0 ? parsed.roadmap : [
-        { name: "Planlama & UI/UX Tasarım", progress: "100%", status: "done" },
+        { name: "Planlama & UI/UX Tasarım", progress: "0%", status: "pending" },
         { name: "Veritabanı Mimari & Backend API", progress: "0%", status: "pending" },
         { name: "Frontend Geliştirme & Entegrasyonlar", progress: "0%", status: "pending" },
         { name: "Kapsamlı Test & Canlıya Alım", progress: "0%", status: "pending" }
       ]
-      const defaultTasks = parsed.tasks && parsed.tasks.length > 0 ? parsed.tasks : [
-        { title: "Veritabanı Şeması Tasarımı ve PostgreSQL Migration", category: "Backend", status: "todo", assignee: "Can Y.", priority: "Yüksek" },
-        { title: "Kullanıcı Arayüzü UI/UX Figma Taslaklarının Kodlanması", category: "Tasarım", status: "todo", assignee: "Elif Ö.", priority: "Orta" }
-      ]
+      const defaultTasks = parsed.tasks || []
 
       setBuilderForm({
         target_date: parsed.target_date || "",
@@ -416,7 +413,7 @@ export default function AdminProjects() {
   const addTask = () => {
     setBuilderForm((prev) => ({
       ...prev,
-      tasks: [...prev.tasks, { title: "Yeni Görev Tanımı", category: "Geliştirme", status: "todo", assignee: "Can Y.", priority: "Orta" }]
+      tasks: [...prev.tasks, { title: "Yeni Görev Tanımı", category: "Geliştirme", status: "todo", assignee: "", priority: "Orta" }]
     }))
   }
 
@@ -451,12 +448,12 @@ export default function AdminProjects() {
       {/* Upper header action bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black text-[#f7f3ea] tracking-tight"><T>{"Projeler"}</T></h1>
-          <p className="text-sm text-[#817b70] mt-1"><T>{"Sistemde kayıtlı toplam "}</T><T>{projects.length}</T> <T>{" proje bulunuyor"}</T></p>
+          <h1 className="text-3xl font-bold text-[#f7f3ea] tracking-tight"><T>{"Projeler"}</T></h1>
+          <p className="text-sm text-[#aba9a3] mt-1"><T>{"Sistemde kayıtlı toplam "}</T><T>{projects.length}</T> <T>{" proje bulunuyor"}</T></p>
         </div>
         <button
           onClick={() => setShowForm(true)}
-          className="flex items-center justify-center gap-2 bg-gradient-to-r from-[#d7ff43] to-[#39d0c2] text-[#10100d] px-5 py-3 rounded-xl text-sm font-bold transition-all hover:shadow-[0_0_30px_rgba(215,255,67,0.2)] hover:scale-[1.02] active:scale-[0.98] shrink-0"
+          className="flex items-center justify-center gap-2 bg-[#ff7339] text-[#151515] px-5 py-3 rounded-xl text-sm font-bold transition-all hover:shadow-[0_0_30px_rgba(255,87,15,0.2)] hover:scale-[1.02] active:scale-[0.98] shrink-0"
         >
           <Plus className="w-4 h-4 shrink-0" />
           <span><T>{"Yeni Proje Oluştur"}</T></span>
@@ -470,7 +467,7 @@ export default function AdminProjects() {
           onClick={() => setShowForm(false)}
         >
           <div
-            className="bg-[#181713] border border-white/10 rounded-2xl p-6 w-full max-w-lg shadow-[0_8px_32px_rgba(0,0,0,0.5)] animate-in fade-in zoom-in-95 duration-200"
+            className="bg-[#212121] border border-white/10 rounded-2xl p-6 w-full max-w-lg shadow-[0_8px_32px_rgba(0,0,0,0.5)] animate-in fade-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-6 border-b border-white/5 pb-3">
@@ -484,62 +481,62 @@ export default function AdminProjects() {
             </div>
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-bold text-[#817b70] uppercase block mb-1.5"><T>{"Proje Başlığı *"}</T></label>
+                <label className="text-xs font-bold text-[#aba9a3] uppercase block mb-1.5"><T>{"Proje Başlığı *"}</T></label>
                 <LocalizedElement as="input"
                   placeholder="e.g. Meg-SaaS E-Ticaret Arayüzü"
                   value={newProjectForm.title}
                   onChange={(e) => setNewProjectForm({ ...newProjectForm, title: e.target.value })}
-                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm text-[#f7f3ea] placeholder:text-[#817b70] focus:outline-none focus:border-[#d7ff43] transition-all"
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm text-[#f7f3ea] placeholder:text-[#aba9a3] focus:outline-none focus:border-[#ff7339] transition-all"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#817b70] uppercase block mb-1.5"><T>{"Genel Açıklama"}</T></label>
+                <label className="text-xs font-bold text-[#aba9a3] uppercase block mb-1.5"><T>{"Genel Açıklama"}</T></label>
                 <LocalizedElement as="textarea"
                   placeholder="Proje hedefleri ve genel kapsam..."
                   value={newProjectForm.description}
                   onChange={(e) => setNewProjectForm({ ...newProjectForm, description: e.target.value })}
                   rows={3}
-                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-[#f7f3ea] placeholder:text-[#817b70] focus:outline-none focus:border-[#d7ff43] transition-all resize-none"
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-[#f7f3ea] placeholder:text-[#aba9a3] focus:outline-none focus:border-[#ff7339] transition-all resize-none"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-bold text-[#817b70] uppercase block mb-1.5"><T>{"Müşteri Ad Soyad *"}</T></label>
+                  <label className="text-xs font-bold text-[#aba9a3] uppercase block mb-1.5"><T>{"Müşteri Ad Soyad *"}</T></label>
                   <LocalizedElement as="input"
                     placeholder="e.g. Ahmet Yılmaz"
                     value={newProjectForm.customer_name}
                     onChange={(e) => setNewProjectForm({ ...newProjectForm, customer_name: e.target.value })}
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-[#f7f3ea] placeholder:text-[#817b70] focus:outline-none focus:border-[#d7ff43] transition-all"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-[#f7f3ea] placeholder:text-[#aba9a3] focus:outline-none focus:border-[#ff7339] transition-all"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-[#817b70] uppercase block mb-1.5"><T>{"Müşteri E-posta *"}</T></label>
+                  <label className="text-xs font-bold text-[#aba9a3] uppercase block mb-1.5"><T>{"Müşteri E-posta *"}</T></label>
                   <LocalizedElement as="input"
                     placeholder="e.g. ahmet@mail.com"
                     type="email"
                     value={newProjectForm.customer_email}
                     onChange={(e) => setNewProjectForm({ ...newProjectForm, customer_email: e.target.value })}
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-[#f7f3ea] placeholder:text-[#817b70] focus:outline-none focus:border-[#d7ff43] transition-all"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-[#f7f3ea] placeholder:text-[#aba9a3] focus:outline-none focus:border-[#ff7339] transition-all"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#817b70] uppercase block mb-1.5"><T>{"Müşteri Telefon"}</T></label>
+                <label className="text-xs font-bold text-[#aba9a3] uppercase block mb-1.5"><T>{"Müşteri Telefon"}</T></label>
                 <LocalizedElement as="input"
                   placeholder="e.g. +90 555 123 45 67"
                   value={newProjectForm.customer_phone}
                   onChange={(e) => setNewProjectForm({ ...newProjectForm, customer_phone: e.target.value })}
-                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-[#f7f3ea] placeholder:text-[#817b70] focus:outline-none focus:border-[#d7ff43] transition-all"
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-[#f7f3ea] placeholder:text-[#aba9a3] focus:outline-none focus:border-[#ff7339] transition-all"
                 />
               </div>
 
               <div className="pt-2">
                 <button
                   onClick={create}
-                  className="w-full rounded-xl bg-gradient-to-r from-[#d7ff43] to-[#39d0c2] text-[#10100d] font-bold py-3.5 transition-all hover:shadow-[0_0_30px_rgba(215,255,67,0.3)] active:scale-[0.98]"
+                  className="w-full rounded-xl bg-[#ff7339] text-[#151515] font-bold py-3.5 transition-all hover:shadow-[0_0_30px_rgba(255,87,15,0.3)] active:scale-[0.98]"
                 >
                   <T>{"Projeyi Oluştur"}</T></button>
               </div>
@@ -555,23 +552,23 @@ export default function AdminProjects() {
           <div className="sharp-panel noise-panel p-4 rounded-xl border border-white/10 space-y-3">
             {/* Search Bar */}
             <div className="relative">
-              <Search className="absolute left-3 top-3 w-4 h-4 text-[#817b70]" />
+              <Search className="absolute left-3 top-3 w-4 h-4 text-[#aba9a3]" />
               <LocalizedElement as="input"
                 type="text"
                 placeholder="Proje veya müşteri ara..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full rounded-lg border border-white/5 bg-white/5 pl-9 pr-4 py-2.5 text-xs text-[#f7f3ea] placeholder:text-[#817b70] focus:outline-none focus:border-[#d7ff43] transition-all"
+                className="w-full rounded-lg border border-white/5 bg-white/5 pl-9 pr-4 py-2.5 text-xs text-[#f7f3ea] placeholder:text-[#aba9a3] focus:outline-none focus:border-[#ff7339] transition-all"
               />
             </div>
 
             {/* Status Select dropdown */}
             <div className="flex items-center gap-2">
-              <Filter className="w-3.5 h-3.5 text-[#817b70] shrink-0" />
+              <Filter className="w-3.5 h-3.5 text-[#aba9a3] shrink-0" />
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full bg-[#181713] border border-white/5 rounded-lg px-2 py-1.5 text-xs text-[#b8afa1] focus:outline-none focus:border-[#d7ff43]"
+                className="w-full bg-[#212121] border border-white/5 rounded-lg px-2 py-1.5 text-xs text-[#b8afa1] focus:outline-none focus:border-[#ff7339]"
               >
                 <option value="all"><T>{"Tüm Durumlar"}</T></option>
                 <option value="beklemede"><T>{"Beklemede"}</T></option>
@@ -587,11 +584,11 @@ export default function AdminProjects() {
           <div className="space-y-2 max-h-[calc(100vh-270px)] overflow-y-auto pr-1 scrollbar-thin">
             {loading ? (
               <div className="flex items-center justify-center py-20">
-                <div className="animate-spin h-6 w-6 border-2 border-[#d7ff43] border-t-transparent rounded-full" />
+                <div className="animate-spin h-6 w-6 border-2 border-[#ff7339] border-t-transparent rounded-full" />
               </div>
             ) : filteredProjects.length === 0 ? (
               <div className="text-center py-12 border border-dashed border-white/10 rounded-xl bg-white/[0.01]">
-                <p className="text-xs text-[#817b70]"><T>{"Kriterlere uygun proje bulunamadı"}</T></p>
+                <p className="text-xs text-[#aba9a3]"><T>{"Kriterlere uygun proje bulunamadı"}</T></p>
               </div>
             ) : (
               filteredProjects.map((proj) => {
@@ -606,7 +603,7 @@ export default function AdminProjects() {
                     className={cn(
                       "w-full text-left bg-white/[0.02] border rounded-xl px-4 py-3.5 transition-all duration-200 hover:bg-white/[0.05] border-l-4 border-y-transparent border-r-transparent",
                       isSelected
-                        ? "bg-white/[0.05] border-l-[#d7ff43] border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.15)]"
+                        ? "bg-white/[0.05] border-l-[#ff7339] border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.15)]"
                         : STATUS_BORDER[proj.status] + " border-white/5"
                     )}
                   >
@@ -622,9 +619,9 @@ export default function AdminProjects() {
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between text-[10px] text-[#817b70] mt-2">
+                    <div className="flex items-center justify-between text-[10px] text-[#aba9a3] mt-2">
                       <span className="truncate flex items-center gap-1">
-                        <User className="w-3 h-3 text-[#39d0c2]" /> <T>{proj.customer_name}</T>
+                        <User className="w-3 h-3 text-[#ff9454]" /> <T>{proj.customer_name}</T>
                       </span>
                       <span className="shrink-0 flex items-center gap-1">
                         <Calendar className="w-3 h-3" /> <T>{new Date(proj.created_at).toLocaleDateString(intlLocale)}</T>
@@ -645,16 +642,16 @@ export default function AdminProjects() {
               <div className="p-6 border-b border-white/10 bg-white/[0.02]">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div>
-                    <span className="text-[10px] uppercase font-mono tracking-widest text-[#39d0c2] bg-[#39d0c2]/10 border border-[#39d0c2]/20 px-2.5 py-0.5 rounded">
+                    <span className="text-[10px] uppercase font-mono tracking-widest text-[#ff9454] bg-[#ff9454]/10 border border-[#ff9454]/20 px-2.5 py-0.5 rounded">
                       <T>{"Seçili Proje"}</T></span>
                     <h2 className="text-xl font-bold text-[#f7f3ea] tracking-tight mt-2.5"><T>{selected.title}</T></h2>
-                    <p className="text-xs text-[#817b70] mt-1"><T>{"Müşteri: "}</T><T>{selected.customer_name}</T></p>
+                    <p className="text-xs text-[#aba9a3] mt-1"><T>{"Müşteri: "}</T><T>{selected.customer_name}</T></p>
                   </div>
 
                   <div className="flex flex-wrap gap-2 shrink-0">
                     <button
                       onClick={() => copyLink(selected.token)}
-                      className="flex items-center gap-1.5 text-xs text-[#39d0c2] hover:bg-[#39d0c2]/20 transition-all bg-[#39d0c2]/10 border border-[#39d0c2]/30 px-3 py-1.5 rounded-lg"
+                      className="flex items-center gap-1.5 text-xs text-[#ff9454] hover:bg-[#ff9454]/20 transition-all bg-[#ff9454]/10 border border-[#ff9454]/30 px-3 py-1.5 rounded-lg"
                     >
                       {copiedId === selected.token ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                       <span><T>{"Takip Linki"}</T></span>
@@ -663,7 +660,7 @@ export default function AdminProjects() {
                       href={`/track/${selected.token}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-1.5 text-xs text-[#d7ff43] hover:bg-[#d7ff43]/20 transition-all bg-[#d7ff43]/10 border border-[#d7ff43]/30 px-3 py-1.5 rounded-lg font-bold"
+                      className="flex items-center gap-1.5 text-xs text-[#ff7339] hover:bg-[#ff7339]/20 transition-all bg-[#ff7339]/10 border border-[#ff7339]/30 px-3 py-1.5 rounded-lg font-bold"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span><T>{"Portalı Aç"}</T></span>
@@ -685,10 +682,10 @@ export default function AdminProjects() {
                         className={cn(
                           "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all duration-200",
                           isCurrent
-                            ? STATUS_COLORS[s.key] + " ring-1 ring-white/10 scale-102 font-black"
+                            ? STATUS_COLORS[s.key] + " ring-1 ring-white/10 scale-102 font-bold"
                             : isPast && !isRejected
-                            ? "text-[#817b70]/40 border border-transparent cursor-not-allowed"
-                            : "text-[#817b70] hover:text-[#f7f3ea] hover:bg-white/5 border border-white/5"
+                            ? "text-[#aba9a3]/40 border border-transparent cursor-not-allowed"
+                            : "text-[#aba9a3] hover:text-[#f7f3ea] hover:bg-white/5 border border-white/5"
                         )}
                       >
                         <span><T>{s.icon}</T></span>
@@ -719,11 +716,11 @@ export default function AdminProjects() {
                         isActive
                           ? tab.danger
                             ? "text-red-400 border-b-2 border-red-500 bg-red-500/5"
-                            : "text-[#d7ff43] border-b-2 border-[#d7ff43] bg-white/[0.02]"
-                          : "text-[#817b70] hover:text-[#f7f3ea]"
+                            : "text-[#ff7339] border-b-2 border-[#ff7339] bg-white/[0.02]"
+                          : "text-[#aba9a3] hover:text-[#f7f3ea]"
                       )}
                     >
-                      <Icon className={cn("w-3.5 h-3.5", isActive && !tab.danger && "text-[#d7ff43]", tab.danger && isActive && "text-red-400")} />
+                      <Icon className={cn("w-3.5 h-3.5", isActive && !tab.danger && "text-[#ff7339]", tab.danger && isActive && "text-red-400")} />
                       <span><T>{tab.label}</T></span>
                     </button>
                   )
@@ -736,9 +733,9 @@ export default function AdminProjects() {
                 {detailTab === "chat" && (
                   <div className="flex flex-col flex-1 h-[420px]">
                     {/* Customer detail ribbon */}
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#817b70] mb-4 bg-white/5 p-3 rounded-lg border border-white/5">
-                      <span className="flex items-center gap-1"><User className="w-3.5 h-3.5 text-[#39d0c2]" /> <T>{selected.customer_name}</T></span>
-                      <a href={`mailto:${selected.customer_email}`} className="flex items-center gap-1 text-[#39d0c2] hover:underline"><Mail className="w-3.5 h-3.5" /> <T>{selected.customer_email}</T></a>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#aba9a3] mb-4 bg-white/5 p-3 rounded-lg border border-white/5">
+                      <span className="flex items-center gap-1"><User className="w-3.5 h-3.5 text-[#ff9454]" /> <T>{selected.customer_name}</T></span>
+                      <a href={`mailto:${selected.customer_email}`} className="flex items-center gap-1 text-[#ff9454] hover:underline"><Mail className="w-3.5 h-3.5" /> <T>{selected.customer_email}</T></a>
                       {selected.customer_phone && (
                         <a href={`tel:${selected.customer_phone}`} className="flex items-center gap-1 hover:text-[#f7f3ea]"><Phone className="w-3.5 h-3.5" /> <T>{selected.customer_phone}</T></a>
                       )}
@@ -747,8 +744,8 @@ export default function AdminProjects() {
                     <div ref={chatContainerRef} className="flex-1 overflow-y-auto space-y-4 pr-1 scrollbar-thin scrollbar-track-transparent" style={{ minHeight: 200 }}>
                       {messages.length === 0 ? (
                         <div className="flex flex-col items-center justify-center h-full text-center py-8">
-                          <MessageCircle className="w-8 h-8 text-[#817b70] mb-3 opacity-55" />
-                          <p className="text-xs text-[#817b70]"><T>{"Henüz karşılıklı mesajlaşma bulunmuyor"}</T></p>
+                          <MessageCircle className="w-8 h-8 text-[#aba9a3] mb-3 opacity-55" />
+                          <p className="text-xs text-[#aba9a3]"><T>{"Henüz karşılıklı mesajlaşma bulunmuyor"}</T></p>
                         </div>
                       ) : (
                         messages.map((msg, idx) => {
@@ -758,13 +755,13 @@ export default function AdminProjects() {
                             <div key={msg.id} className={cn("flex items-end gap-2", isAdmin ? "justify-end" : "justify-start")}>
                               {/* Client initials */}
                               {!isAdmin && showAvatar && (
-                                <div className="w-7 h-7 rounded-lg bg-[#39d0c2]/20 border border-[#39d0c2]/30 flex items-center justify-center text-[10px] font-bold text-[#39d0c2] shrink-0">
+                                <div className="w-7 h-7 rounded-lg bg-[#ff9454]/20 border border-[#ff9454]/30 flex items-center justify-center text-[10px] font-bold text-[#ff9454] shrink-0">
                                   <T>{selected.customer_name.charAt(0).toUpperCase()}</T>
                                 </div>
                               )}
                               {/* Admin initials */}
                               {isAdmin && showAvatar && (
-                                <div className="w-7 h-7 rounded-lg bg-[#d7ff43]/20 border border-[#d7ff43]/30 flex items-center justify-center text-[10px] font-bold text-[#d7ff43] shrink-0">
+                                <div className="w-7 h-7 rounded-lg bg-[#ff7339]/20 border border-[#ff7339]/30 flex items-center justify-center text-[10px] font-bold text-[#ff7339] shrink-0">
                                   <T>{"M"}</T></div>
                               )}
                               {!showAvatar && <div className="w-7 shrink-0" />}
@@ -772,11 +769,11 @@ export default function AdminProjects() {
                               <div className={cn(
                                 "max-w-[75%] rounded-2xl px-4 py-2.5 text-xs shadow-sm",
                                 isAdmin
-                                  ? "bg-[#d7ff43] text-[#10100d] rounded-br-none"
+                                  ? "bg-[#ff7339] text-[#151515] rounded-br-none"
                                   : "bg-white/5 border border-white/10 text-[#f7f3ea] rounded-bl-none"
                               )}>
                                 <p className="leading-relaxed whitespace-pre-wrap"><T>{msg.message}</T></p>
-                                <p className={cn("text-[9px] mt-1.5 font-mono text-right", isAdmin ? "text-[#10100d]/50" : "text-[#817b70]")}>
+                                <p className={cn("text-[9px] mt-1.5 font-mono text-right", isAdmin ? "text-[#151515]/50" : "text-[#aba9a3]")}>
                                   <T>{new Date(msg.created_at).toLocaleTimeString(intlLocale, { hour: "2-digit", minute: "2-digit" })}</T>
                                 </p>
                               </div>
@@ -798,12 +795,12 @@ export default function AdminProjects() {
                           }
                         }}
                         placeholder="Müşteriye doğrudan mesaj gönderin..."
-                        className="flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-xs text-[#f7f3ea] placeholder:text-[#817b70] focus:outline-none focus:border-[#d7ff43] transition-all"
+                        className="flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-xs text-[#f7f3ea] placeholder:text-[#aba9a3] focus:outline-none focus:border-[#ff7339] transition-all"
                       />
                       <button
                         onClick={sendMessage}
                         disabled={!msgInput.trim()}
-                        className="p-3 rounded-xl bg-gradient-to-r from-[#d7ff43] to-[#39d0c2] text-[#10100d] transition-all hover:shadow-[0_0_20px_rgba(215,255,67,0.2)] disabled:opacity-40 disabled:cursor-not-allowed active:scale-[0.95]"
+                        className="p-3 rounded-xl bg-[#ff7339] text-[#151515] transition-all hover:shadow-[0_0_20px_rgba(255,87,15,0.2)] disabled:opacity-40 disabled:cursor-not-allowed active:scale-[0.95]"
                       >
                         <Send className="w-4 h-4" />
                       </button>
@@ -814,62 +811,62 @@ export default function AdminProjects() {
                 {/* SUB TAB 2: EDIT PROFILE SCREEN */}
                 {detailTab === "edit" && (
                   <div className="space-y-4 flex-1">
-                    <div className="flex items-center gap-2 text-xs text-[#d7ff43] bg-[#d7ff43]/5 border border-[#d7ff43]/10 p-3 rounded-lg mb-2">
+                    <div className="flex items-center gap-2 text-xs text-[#ff7339] bg-[#ff7339]/5 border border-[#ff7339]/10 p-3 rounded-lg mb-2">
                       <Info className="w-4 h-4 shrink-0" />
                       <span><T>{"Bu form projenin genel bilgilerini ve müşteri kartını günceller."}</T></span>
                     </div>
 
                     <div className="space-y-3.5">
                       <div>
-                        <label className="text-[10px] font-bold text-[#817b70] uppercase block mb-1"><T>{"Proje Başlığı"}</T></label>
+                        <label className="text-[10px] font-bold text-[#aba9a3] uppercase block mb-1"><T>{"Proje Başlığı"}</T></label>
                         <input
                           value={editForm.title}
                           onChange={(e) => setEditForm({ ...editForm, title: e.target.value })}
-                          className="w-full rounded-lg border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs text-[#f7f3ea] focus:outline-none focus:border-[#d7ff43] transition-all"
+                          className="w-full rounded-lg border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs text-[#f7f3ea] focus:outline-none focus:border-[#ff7339] transition-all"
                         />
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div className="sm:col-span-1">
-                          <label className="text-[10px] font-bold text-[#817b70] uppercase block mb-1"><T>{"Müşteri İsmi"}</T></label>
+                          <label className="text-[10px] font-bold text-[#aba9a3] uppercase block mb-1"><T>{"Müşteri İsmi"}</T></label>
                           <input
                             value={editForm.customer_name}
                             onChange={(e) => setEditForm({ ...editForm, customer_name: e.target.value })}
-                            className="w-full rounded-lg border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs text-[#f7f3ea] focus:outline-none focus:border-[#d7ff43] transition-all"
+                            className="w-full rounded-lg border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs text-[#f7f3ea] focus:outline-none focus:border-[#ff7339] transition-all"
                           />
                         </div>
                         <div className="sm:col-span-1">
-                          <label className="text-[10px] font-bold text-[#817b70] uppercase block mb-1"><T>{"Müşteri E-posta"}</T></label>
+                          <label className="text-[10px] font-bold text-[#aba9a3] uppercase block mb-1"><T>{"Müşteri E-posta"}</T></label>
                           <input
                             value={editForm.customer_email}
                             onChange={(e) => setEditForm({ ...editForm, customer_email: e.target.value })}
-                            className="w-full rounded-lg border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs text-[#f7f3ea] focus:outline-none focus:border-[#d7ff43] transition-all"
+                            className="w-full rounded-lg border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs text-[#f7f3ea] focus:outline-none focus:border-[#ff7339] transition-all"
                           />
                         </div>
                         <div className="sm:col-span-1">
-                          <label className="text-[10px] font-bold text-[#817b70] uppercase block mb-1"><T>{"Müşteri Telefon"}</T></label>
+                          <label className="text-[10px] font-bold text-[#aba9a3] uppercase block mb-1"><T>{"Müşteri Telefon"}</T></label>
                           <input
                             value={editForm.customer_phone}
                             onChange={(e) => setEditForm({ ...editForm, customer_phone: e.target.value })}
-                            className="w-full rounded-lg border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs text-[#f7f3ea] focus:outline-none focus:border-[#d7ff43] transition-all"
+                            className="w-full rounded-lg border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs text-[#f7f3ea] focus:outline-none focus:border-[#ff7339] transition-all"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="text-[10px] font-bold text-[#817b70] uppercase block mb-1"><T>{"Proje Açıklaması / Kapsamı"}</T></label>
+                        <label className="text-[10px] font-bold text-[#aba9a3] uppercase block mb-1"><T>{"Proje Açıklaması / Kapsamı"}</T></label>
                         <textarea
                           value={editForm.summary}
                           onChange={(e) => setEditForm({ ...editForm, summary: e.target.value })}
                           rows={6}
-                          className="w-full rounded-lg border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs text-[#f7f3ea] focus:outline-none focus:border-[#d7ff43] transition-all resize-none"
+                          className="w-full rounded-lg border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs text-[#f7f3ea] focus:outline-none focus:border-[#ff7339] transition-all resize-none"
                         />
                       </div>
 
                       <div className="pt-3 border-t border-white/5 flex justify-end">
                         <button
                           onClick={handleSaveInfo}
-                          className="flex items-center gap-1.5 bg-[#d7ff43] text-[#10100d] px-5 py-2.5 rounded-lg text-xs font-bold hover:shadow-[0_0_15px_rgba(215,255,67,0.2)] transition-all"
+                          className="flex items-center gap-1.5 bg-[#ff7339] text-[#151515] px-5 py-2.5 rounded-lg text-xs font-bold hover:shadow-[0_0_15px_rgba(255,87,15,0.2)] transition-all"
                         >
                           <Save className="w-3.5 h-3.5" />
                           <span><T>{"Bilgileri Güncelle"}</T></span>
@@ -882,7 +879,7 @@ export default function AdminProjects() {
                 {/* SUB TAB 3: CONFIG BUILDER SCREEN */}
                 {detailTab === "builder" && (
                   <div className="space-y-6 flex-1 max-h-[500px] overflow-y-auto pr-1 scrollbar-thin">
-                    <div className="flex items-center gap-2 text-xs text-[#39d0c2] bg-[#39d0c2]/5 border border-[#39d0c2]/10 p-3 rounded-lg">
+                    <div className="flex items-center gap-2 text-xs text-[#ff9454] bg-[#ff9454]/5 border border-[#ff9454]/10 p-3 rounded-lg">
                       <Settings className="w-4 h-4 shrink-0" />
                       <span><T>{"Burada tanımladığınız roadmap ve sprint görevleri `/track` portalındaki müşteri dashboardunda görsel olarak sunulur."}</T></span>
                     </div>
@@ -890,20 +887,20 @@ export default function AdminProjects() {
                     {/* Basic Meta Settings */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <div>
-                        <label className="text-[10px] font-bold text-[#817b70] uppercase block mb-1"><T>{"Hedef Teslim Tarihi"}</T></label>
+                        <label className="text-[10px] font-bold text-[#aba9a3] uppercase block mb-1"><T>{"Hedef Teslim Tarihi"}</T></label>
                         <input
                           type="date"
                           value={builderForm.target_date}
                           onChange={(e) => setBuilderForm({ ...builderForm, target_date: e.target.value })}
-                          className="w-full rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs text-[#f7f3ea] focus:outline-none focus:border-[#d7ff43]"
+                          className="w-full rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs text-[#f7f3ea] focus:outline-none focus:border-[#ff7339]"
                         />
                       </div>
                       <div>
-                        <label className="text-[10px] font-bold text-[#817b70] uppercase block mb-1"><T>{"Proje Sağlık Durumu"}</T></label>
+                        <label className="text-[10px] font-bold text-[#aba9a3] uppercase block mb-1"><T>{"Proje Sağlık Durumu"}</T></label>
                         <select
                           value={builderForm.health}
                           onChange={(e) => setBuilderForm({ ...builderForm, health: e.target.value })}
-                          className="w-full rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs text-[#f7f3ea] focus:outline-none focus:border-[#d7ff43]"
+                          className="w-full rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs text-[#f7f3ea] focus:outline-none focus:border-[#ff7339]"
                         >
                           <option value="excellent"><T>{"Harika (Excellent)"}</T></option>
                           <option value="good"><T>{"İyi (Good)"}</T></option>
@@ -912,25 +909,25 @@ export default function AdminProjects() {
                         </select>
                       </div>
                       <div>
-                        <label className="text-[10px] font-bold text-[#817b70] uppercase block mb-1"><T>{"Önizleme Sunucu Adresi"}</T></label>
+                        <label className="text-[10px] font-bold text-[#aba9a3] uppercase block mb-1"><T>{"Önizleme Sunucu Adresi"}</T></label>
                         <LocalizedElement as="input"
                           type="url"
                           placeholder="https://..."
                           value={builderForm.preview_url}
                           onChange={(e) => setBuilderForm({ ...builderForm, preview_url: e.target.value })}
-                          className="w-full rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs text-[#f7f3ea] focus:outline-none focus:border-[#d7ff43]"
+                          className="w-full rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs text-[#f7f3ea] focus:outline-none focus:border-[#ff7339]"
                         />
                       </div>
                     </div>
 
                     {/* Tech Badges input */}
                     <div>
-                      <label className="text-[10px] font-bold text-[#817b70] uppercase block mb-1"><T>{"Kullanılan Teknolojiler (Virgülle Ayırın)"}</T></label>
+                      <label className="text-[10px] font-bold text-[#aba9a3] uppercase block mb-1"><T>{"Kullanılan Teknolojiler (Virgülle Ayırın)"}</T></label>
                       <LocalizedElement as="input"
                         placeholder="React, Next.js, Postgres, Node, GraphQL"
                         value={builderForm.tech_stack_str}
                         onChange={(e) => setBuilderForm({ ...builderForm, tech_stack_str: e.target.value })}
-                        className="w-full rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs text-[#f7f3ea] focus:outline-none focus:border-[#d7ff43]"
+                        className="w-full rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs text-[#f7f3ea] focus:outline-none focus:border-[#ff7339]"
                       />
                     </div>
 
@@ -938,11 +935,11 @@ export default function AdminProjects() {
                     <div className="space-y-3 pt-4 border-t border-white/5">
                       <div className="flex items-center justify-between">
                         <h4 className="text-xs font-bold text-[#f7f3ea] uppercase tracking-wider flex items-center gap-1.5">
-                          <HeartPulse className="w-3.5 h-3.5 text-[#d7ff43]" />
+                          <HeartPulse className="w-3.5 h-3.5 text-[#ff7339]" />
                           <T>{"Yol Haritası Aşamaları"}</T></h4>
                         <button
                           onClick={addMilestone}
-                          className="flex items-center gap-1 text-[10px] font-bold text-[#d7ff43] hover:underline"
+                          className="flex items-center gap-1 text-[10px] font-bold text-[#ff7339] hover:underline"
                         >
                           <PlusCircle className="w-3.5 h-3.5" /> <T>{"Ekle"}</T></button>
                       </div>
@@ -954,13 +951,13 @@ export default function AdminProjects() {
                               value={step.name}
                               placeholder="Aşama Adı (e.g. Kapsam Analizi)"
                               onChange={(e) => updateMilestone(idx, { name: e.target.value })}
-                              className="flex-1 rounded border border-white/10 bg-white/5 px-2 py-1 text-xs text-[#f7f3ea] focus:outline-none focus:border-[#d7ff43] w-full"
+                              className="flex-1 rounded border border-white/10 bg-white/5 px-2 py-1 text-xs text-[#f7f3ea] focus:outline-none focus:border-[#ff7339] w-full"
                             />
                             <div className="flex items-center gap-2 w-full sm:w-auto shrink-0 justify-between">
                               <select
                                 value={step.progress}
                                 onChange={(e) => updateMilestone(idx, { progress: e.target.value })}
-                                className="bg-[#181713] border border-white/10 rounded px-1.5 py-1 text-xs text-[#b8afa1] focus:outline-none focus:border-[#d7ff43]"
+                                className="bg-[#212121] border border-white/10 rounded px-1.5 py-1 text-xs text-[#b8afa1] focus:outline-none focus:border-[#ff7339]"
                               >
                                 {["0%", "10%", "25%", "50%", "75%", "90%", "100%"].map((pct) => (
                                   <option key={pct} value={pct}><T>{pct}</T></option>
@@ -969,7 +966,7 @@ export default function AdminProjects() {
                               <select
                                 value={step.status}
                                 onChange={(e) => updateMilestone(idx, { status: e.target.value as any })}
-                                className="bg-[#181713] border border-white/10 rounded px-1.5 py-1 text-xs text-[#b8afa1] focus:outline-none focus:border-[#d7ff43]"
+                                className="bg-[#212121] border border-white/10 rounded px-1.5 py-1 text-xs text-[#b8afa1] focus:outline-none focus:border-[#ff7339]"
                               >
                                 <option value="pending"><T>{"Beklemede (Pending)"}</T></option>
                                 <option value="active"><T>{"Çalışılıyor (Active)"}</T></option>
@@ -985,7 +982,7 @@ export default function AdminProjects() {
                           </div>
                         ))}
                         {builderForm.roadmap.length === 0 && (
-                          <p className="text-[10px] text-[#817b70] text-center py-3"><T>{"Yol haritası eklenmemiş. Otomatik mock değerler atanacaktır."}</T></p>
+                          <p className="text-[10px] text-[#aba9a3] text-center py-3"><T>{"Yol haritası eklenmemiş. Otomatik mock değerler atanacaktır."}</T></p>
                         )}
                       </div>
                     </div>
@@ -994,11 +991,11 @@ export default function AdminProjects() {
                     <div className="space-y-3 pt-4 border-t border-white/5">
                       <div className="flex items-center justify-between">
                         <h4 className="text-xs font-bold text-[#f7f3ea] uppercase tracking-wider flex items-center gap-1.5">
-                          <CheckSquare className="w-3.5 h-3.5 text-[#39d0c2]" />
+                          <CheckSquare className="w-3.5 h-3.5 text-[#ff9454]" />
                           <T>{"Sprint Görev Panosu"}</T></h4>
                         <button
                           onClick={addTask}
-                          className="flex items-center gap-1 text-[10px] font-bold text-[#39d0c2] hover:underline"
+                          className="flex items-center gap-1 text-[10px] font-bold text-[#ff9454] hover:underline"
                         >
                           <PlusCircle className="w-3.5 h-3.5" /> <T>{"Ekle"}</T></button>
                       </div>
@@ -1011,7 +1008,7 @@ export default function AdminProjects() {
                                 value={task.title}
                                 placeholder="Görev Tanımı"
                                 onChange={(e) => updateTask(idx, { title: e.target.value })}
-                                className="flex-1 rounded border border-white/10 bg-white/5 px-2 py-1 text-xs text-[#f7f3ea] focus:outline-none focus:border-[#d7ff43]"
+                                className="flex-1 rounded border border-white/10 bg-white/5 px-2 py-1 text-xs text-[#f7f3ea] focus:outline-none focus:border-[#ff7339]"
                               />
                               <button
                                 onClick={() => removeTask(idx)}
@@ -1023,29 +1020,29 @@ export default function AdminProjects() {
 
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                               <div>
-                                <label className="text-[8px] font-bold text-[#817b70] uppercase block mb-0.5"><T>{"Kategori"}</T></label>
+                                <label className="text-[8px] font-bold text-[#aba9a3] uppercase block mb-0.5"><T>{"Kategori"}</T></label>
                                 <LocalizedElement as="input"
                                   value={task.category}
                                   placeholder="e.g. Frontend"
                                   onChange={(e) => updateTask(idx, { category: e.target.value })}
-                                  className="w-full rounded border border-white/10 bg-[#181713] px-2 py-0.5 text-xs text-[#f7f3ea]"
+                                  className="w-full rounded border border-white/10 bg-[#212121] px-2 py-0.5 text-xs text-[#f7f3ea]"
                                 />
                               </div>
                               <div>
-                                <label className="text-[8px] font-bold text-[#817b70] uppercase block mb-0.5"><T>{"Atanan"}</T></label>
+                                <label className="text-[8px] font-bold text-[#aba9a3] uppercase block mb-0.5"><T>{"Atanan"}</T></label>
                                 <LocalizedElement as="input"
                                   value={task.assignee}
                                   placeholder="e.g. Can Y."
                                   onChange={(e) => updateTask(idx, { assignee: e.target.value })}
-                                  className="w-full rounded border border-white/10 bg-[#181713] px-2 py-0.5 text-xs text-[#f7f3ea]"
+                                  className="w-full rounded border border-white/10 bg-[#212121] px-2 py-0.5 text-xs text-[#f7f3ea]"
                                 />
                               </div>
                               <div>
-                                <label className="text-[8px] font-bold text-[#817b70] uppercase block mb-0.5"><T>{"Öncelik"}</T></label>
+                                <label className="text-[8px] font-bold text-[#aba9a3] uppercase block mb-0.5"><T>{"Öncelik"}</T></label>
                                 <select
                                   value={task.priority}
                                   onChange={(e) => updateTask(idx, { priority: e.target.value })}
-                                  className="w-full rounded border border-white/10 bg-[#181713] px-2 py-0.5 text-xs text-[#b8afa1] focus:outline-none focus:border-[#d7ff43]"
+                                  className="w-full rounded border border-white/10 bg-[#212121] px-2 py-0.5 text-xs text-[#b8afa1] focus:outline-none focus:border-[#ff7339]"
                                 >
                                   <option value="Düşük"><T>{"Düşük"}</T></option>
                                   <option value="Orta"><T>{"Orta"}</T></option>
@@ -1054,11 +1051,11 @@ export default function AdminProjects() {
                                 </select>
                               </div>
                               <div>
-                                <label className="text-[8px] font-bold text-[#817b70] uppercase block mb-0.5"><T>{"Durum"}</T></label>
+                                <label className="text-[8px] font-bold text-[#aba9a3] uppercase block mb-0.5"><T>{"Durum"}</T></label>
                                 <select
                                   value={task.status}
                                   onChange={(e) => updateTask(idx, { status: e.target.value as any })}
-                                  className="w-full rounded border border-white/10 bg-[#181713] px-2 py-0.5 text-xs text-[#b8afa1] focus:outline-none focus:border-[#d7ff43]"
+                                  className="w-full rounded border border-white/10 bg-[#212121] px-2 py-0.5 text-xs text-[#b8afa1] focus:outline-none focus:border-[#ff7339]"
                                 >
                                   <option value="todo"><T>{"Yapılacak (Todo)"}</T></option>
                                   <option value="doing"><T>{"Yapılıyor (Doing)"}</T></option>
@@ -1069,7 +1066,7 @@ export default function AdminProjects() {
                           </div>
                         ))}
                         {builderForm.tasks.length === 0 && (
-                          <p className="text-[10px] text-[#817b70] text-center py-3"><T>{"Sprint görevi tanımlanmamış. Otomatik mock değerler atanacaktır."}</T></p>
+                          <p className="text-[10px] text-[#aba9a3] text-center py-3"><T>{"Sprint görevi tanımlanmamış. Otomatik mock değerler atanacaktır."}</T></p>
                         )}
                       </div>
                     </div>
@@ -1078,7 +1075,7 @@ export default function AdminProjects() {
                     <div className="pt-4 border-t border-white/5 flex justify-end">
                       <button
                         onClick={handleSaveBuilder}
-                        className="flex items-center gap-1.5 bg-[#39d0c2] text-[#10100d] px-5 py-2.5 rounded-lg text-xs font-bold hover:shadow-[0_0_15px_rgba(57,208,194,0.2)] transition-all"
+                        className="flex items-center gap-1.5 bg-[#ff9454] text-[#151515] px-5 py-2.5 rounded-lg text-xs font-bold hover:shadow-[0_0_15px_rgba(57,208,194,0.2)] transition-all"
                       >
                         <Save className="w-3.5 h-3.5" />
                         <span><T>{"Senkronize Et ve Kaydet"}</T></span>
@@ -1090,7 +1087,7 @@ export default function AdminProjects() {
                 {/* SUB TAB 4: GIT COMMITS EDITOR */}
                 {detailTab === "commits" && (
                   <div className="space-y-4 flex-1">
-                    <div className="flex items-center gap-2 text-xs text-[#d7ff43] bg-[#d7ff43]/5 border border-[#d7ff43]/10 p-3 rounded-lg">
+                    <div className="flex items-center gap-2 text-xs text-[#ff7339] bg-[#ff7339]/5 border border-[#ff7339]/10 p-3 rounded-lg">
                       <GitBranch className="w-4 h-4 shrink-0" />
                       <span><T>{"Bu commitler `/track` portalında \"Canlı Önizleme & Git\" sekmesinde gösterilir. Manuel olarak ekleyip düzenleyebilirsiniz."}</T></span>
                     </div>
@@ -1100,7 +1097,7 @@ export default function AdminProjects() {
                         <div key={idx} className="bg-white/5 p-3 rounded-lg border border-white/5 space-y-2">
                           <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
                             <div>
-                              <label className="text-[8px] font-bold text-[#817b70] uppercase block mb-0.5"><T>{"Commit Hash"}</T></label>
+                              <label className="text-[8px] font-bold text-[#aba9a3] uppercase block mb-0.5"><T>{"Commit Hash"}</T></label>
                               <LocalizedElement as="input"
                                 value={commit.hash}
                                 placeholder="e.g. 8d9fa3c"
@@ -1109,11 +1106,11 @@ export default function AdminProjects() {
                                   c[idx] = { ...c[idx], hash: e.target.value }
                                   setBuilderForm({ ...builderForm, commits: c })
                                 }}
-                                className="w-full rounded border border-white/10 bg-[#181713] px-2 py-1 text-xs text-[#f7f3ea] font-mono"
+                                className="w-full rounded border border-white/10 bg-[#212121] px-2 py-1 text-xs text-[#f7f3ea] font-mono"
                               />
                             </div>
                             <div className="sm:col-span-2">
-                              <label className="text-[8px] font-bold text-[#817b70] uppercase block mb-0.5"><T>{"Commit Mesajı"}</T></label>
+                              <label className="text-[8px] font-bold text-[#aba9a3] uppercase block mb-0.5"><T>{"Commit Mesajı"}</T></label>
                               <LocalizedElement as="input"
                                 value={commit.message}
                                 placeholder="feat: add new feature"
@@ -1122,11 +1119,11 @@ export default function AdminProjects() {
                                   c[idx] = { ...c[idx], message: e.target.value }
                                   setBuilderForm({ ...builderForm, commits: c })
                                 }}
-                                className="w-full rounded border border-white/10 bg-[#181713] px-2 py-1 text-xs text-[#f7f3ea]"
+                                className="w-full rounded border border-white/10 bg-[#212121] px-2 py-1 text-xs text-[#f7f3ea]"
                               />
                             </div>
                             <div>
-                              <label className="text-[8px] font-bold text-[#817b70] uppercase block mb-0.5"><T>{"Zaman"}</T></label>
+                              <label className="text-[8px] font-bold text-[#aba9a3] uppercase block mb-0.5"><T>{"Zaman"}</T></label>
                               <LocalizedElement as="input"
                                 value={commit.time}
                                 placeholder="3 saat önce"
@@ -1135,13 +1132,13 @@ export default function AdminProjects() {
                                   c[idx] = { ...c[idx], time: e.target.value }
                                   setBuilderForm({ ...builderForm, commits: c })
                                 }}
-                                className="w-full rounded border border-white/10 bg-[#181713] px-2 py-1 text-xs text-[#f7f3ea]"
+                                className="w-full rounded border border-white/10 bg-[#212121] px-2 py-1 text-xs text-[#f7f3ea]"
                               />
                             </div>
                           </div>
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                              <label className="text-[8px] font-bold text-[#817b70] uppercase"><T>{"Geliştirici:"}</T></label>
+                              <label className="text-[8px] font-bold text-[#aba9a3] uppercase"><T>{"Geliştirici:"}</T></label>
                               <LocalizedElement as="input"
                                 value={commit.author}
                                 placeholder="can"
@@ -1150,7 +1147,7 @@ export default function AdminProjects() {
                                   c[idx] = { ...c[idx], author: e.target.value }
                                   setBuilderForm({ ...builderForm, commits: c })
                                 }}
-                                className="rounded border border-white/10 bg-[#181713] px-2 py-1 text-xs text-[#f7f3ea] w-28"
+                                className="rounded border border-white/10 bg-[#212121] px-2 py-1 text-xs text-[#f7f3ea] w-28"
                               />
                             </div>
                             <button
@@ -1167,8 +1164,8 @@ export default function AdminProjects() {
                       ))}
                       {builderForm.commits.length === 0 && (
                         <div className="text-center py-8 border border-dashed border-white/10 rounded-xl bg-white/[0.01]">
-                          <GitBranch className="w-6 h-6 text-[#817b70] mx-auto mb-2 opacity-50" />
-                          <p className="text-[10px] text-[#817b70]"><T>{"Henüz commit eklenmemiş. Portalda varsayılan örnek commitler gösterilecektir."}</T></p>
+                          <GitBranch className="w-6 h-6 text-[#aba9a3] mx-auto mb-2 opacity-50" />
+                          <p className="text-[10px] text-[#aba9a3]"><T>{"Henüz commit eklenmemiş. Portalda varsayılan örnek commitler gösterilecektir."}</T></p>
                         </div>
                       )}
                     </div>
@@ -1181,7 +1178,7 @@ export default function AdminProjects() {
                             commits: [...builderForm.commits, { hash: "", message: "", time: "", author: "" }]
                           })
                         }}
-                        className="flex items-center gap-1.5 text-xs font-bold text-[#39d0c2] hover:bg-[#39d0c2]/10 border border-[#39d0c2]/30 px-3 py-2 rounded-lg transition-all"
+                        className="flex items-center gap-1.5 text-xs font-bold text-[#ff9454] hover:bg-[#ff9454]/10 border border-[#ff9454]/30 px-3 py-2 rounded-lg transition-all"
                       >
                         <PlusCircle className="w-3.5 h-3.5" /> <T>{"Yeni Commit Ekle"}</T></button>
                     </div>
@@ -1189,7 +1186,7 @@ export default function AdminProjects() {
                     <div className="pt-3 border-t border-white/5 flex justify-end">
                       <button
                         onClick={handleSaveBuilder}
-                        className="flex items-center gap-1.5 bg-[#39d0c2] text-[#10100d] px-5 py-2.5 rounded-lg text-xs font-bold hover:shadow-[0_0_15px_rgba(57,208,194,0.2)] transition-all"
+                        className="flex items-center gap-1.5 bg-[#ff9454] text-[#151515] px-5 py-2.5 rounded-lg text-xs font-bold hover:shadow-[0_0_15px_rgba(57,208,194,0.2)] transition-all"
                       >
                         <Save className="w-3.5 h-3.5" />
                         <span><T>{"Commitleri Kaydet"}</T></span>
@@ -1224,10 +1221,10 @@ export default function AdminProjects() {
           ) : (
             <div className="sharp-panel noise-panel rounded-2xl border border-white/10 h-full min-h-[580px] flex flex-col items-center justify-center text-center p-6">
               <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-4">
-                <KanbanIcon className="w-6 h-6 text-[#817b70]" />
+                <KanbanIcon className="w-6 h-6 text-[#aba9a3]" />
               </div>
               <h3 className="text-sm font-bold text-[#f7f3ea]"><T>{"Proje Seçilmedi"}</T></h3>
-              <p className="text-xs text-[#817b70] mt-1.5 max-w-xs leading-relaxed">
+              <p className="text-xs text-[#aba9a3] mt-1.5 max-w-xs leading-relaxed">
                 <T>{"Proje detaylarını incelemek, müşteri portalı ayarlarını yapılandırmak veya mesaj göndermek için sol taraftaki listeden bir proje seçin."}</T></p>
             </div>
           )}

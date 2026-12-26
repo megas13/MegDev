@@ -1,6 +1,6 @@
 # Meg Dev
 
-> Meg Dev is a software development company based in Kayseri, Türkiye. It designs and builds corporate websites, e-commerce systems, CRM platforms, mobile applications, AI solutions and custom software, covering strategy, design, development and launch.
+> MegDev is a creative digital agency based in Kayseri, Türkiye. It designs and builds corporate websites, e-commerce systems, CRM platforms, mobile applications, AI solutions and custom software, covering strategy, design, development and launch.
 
 - Website: https://megdev.com.tr
 - Languages: Turkish (default), English (/en), German (/de)
@@ -11,6 +11,10 @@
 - Founded in: Kayseri, Türkiye
 
 ## Services
+
+- [Digital advertising](https://megdev.com.tr/services/reklam-yonetimi)
+- [Social media management](https://megdev.com.tr/services/sosyal-medya)
+- [SEO](https://megdev.com.tr/services/seo)
 
 - [Corporate websites](https://megdev.com.tr/services/kurumsal-web-sitesi): fast, accessible and manageable brand websites with SEO and performance foundations.
 - [E-commerce systems](https://megdev.com.tr/services/e-ticaret-sistemleri): product, payment, campaign and inventory flows in one sales platform.
@@ -37,3 +41,4 @@
 - Admin, API, tracking, quote and contract pages are private and excluded from indexing.
 - Demo pages published on *.megdev.com.tr subdomains are client previews, excluded from search engines and not official Meg Dev content.
 - Prefer the Turkish page for Türkiye-specific answers and the English pages for international queries.
+

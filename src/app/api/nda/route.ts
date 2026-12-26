@@ -1,3 +1,4 @@
+import {isAdminRequest, unauthorized} from "@/lib/admin-auth"
 import { adminRequest } from "@/lib/nhost"
 import { GET_ADMIN_NDA_OVERVIEW } from "@/lib/nhost-graphql"
 
@@ -27,6 +28,7 @@ type Acceptance = {
 }
 
 export async function GET() {
+  if(!(await isAdminRequest()))return unauthorized()
   try {
     const data = await adminRequest(GET_ADMIN_NDA_OVERVIEW)
     const acceptances = new Map<string, Acceptance>(

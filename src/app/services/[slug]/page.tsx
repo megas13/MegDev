@@ -1,80 +1,37 @@
-import { T } from "@/components/i18n/text"
-import { getLanguage, localizeMetadata } from "@/lib/i18n/server"
-import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo"
-import { JsonLd } from "@/components/seo/json-ld"
-import type { Metadata } from "next"
+import {JsonLd} from "@/components/seo/json-ld"
+import {serviceJsonLd,breadcrumbJsonLd} from "@/lib/seo"
+import {getLanguage} from "@/lib/i18n/server"
+import {localizeMetadata} from "@/lib/i18n/server"
+import {T} from "@/components/i18n/text"
+import {catalog} from "@/components/agency/catalog"
+import {notFound} from "next/navigation"
 import Link from "@/components/i18n/link"
-import { notFound } from "next/navigation"
-import { ArrowLeft, ArrowUpRight, Check, CircleDot } from "lucide-react"
-import { PageIntro } from "@/components/ui/page-intro"
-import styles from "./service-detail.module.css"
-import { services } from "@/constants"
-
-type Props = { params: Promise<{ slug: string }> }
-
-export function generateStaticParams() {
-  return services.map((service) => ({ slug: service.slug }))
+import {Globe2,Megaphone,MessagesSquare,ShoppingBag,Code2,Search,Smartphone,Users,BrainCircuit,ArrowUpRight} from "lucide-react"
+type Props={params:Promise<{slug:string}>}
+export function generateStaticParams(){return catalog.map(({slug})=>({slug}))}
+export async function generateMetadata({params}:Props){
+ const {slug}=await params
+ const s=catalog.find(item=>item.slug===slug)
+ return s?localizeMetadata({title:s.title,description:s.description}):{}
 }
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params
-  const service = services.find((item) => item.slug === slug)
-  return service ? localizeMetadata({ title: service.title, description: service.description }) : {}
-}
-
-export default async function ServiceDetailPage({ params }: Props) {
-  const { slug } = await params
-  const service = services.find((item) => item.slug === slug)
-  if (!service) notFound()
-  const { locale, t } = await getLanguage()
-  const currentIndex = services.findIndex((item) => item.slug === slug)
-  const nextService = services[(currentIndex + 1) % services.length]
-
-  return <div>
-    <JsonLd
-      data={{
-        "@context": "https://schema.org",
-        "@graph": [
-          serviceJsonLd(service, locale, t),
-          breadcrumbJsonLd(
-            [
-              { name: t("Ana Sayfa"), path: "/" },
-              { name: t("Hizmetlerimiz"), path: "/services" },
-              { name: t(service.title), path: `/services/${service.slug}` },
-            ],
-            locale,
-          ),
-        ],
-      }}
-    />
-    <PageIntro index={String(currentIndex + 1).padStart(2, "0")} eyebrow="YETKİNLİK" title={service.title} description={service.description}>
-      <Link href="/services" className={styles.back}><ArrowLeft size={15} /> <T>{" Tüm hizmetler"}</T></Link>
-    </PageIntro>
-    <section className={styles.section}>
-      <div className={styles.shell}><div className={styles.split}>
-        <div><p className={styles.label}><T>{"SONUÇ ODAKLI YAKLAŞIM"}</T></p><h2 className={styles.title}><T>{"Fikriniz için,"}</T><br /><T>{"çalışan bir çözüm."}</T></h2><p className={styles.description}><T>{service.outcome}</T></p></div>
-        <div className={styles.features}>{service.features.map((feature, index) => <article key={feature} className={styles.feature}>
-          <div className={styles.featureTop}><span><T>{String(index + 1).padStart(2, "0")}</T></span><Check size={18} /></div><h3><T>{feature}</T></h3><p><T>{"Bu yetenek proje kapsamına, hedeflere ve mevcut altyapınıza göre ölçülendirilir."}</T></p>
-        </article>)}</div>
-      </div></div>
-    </section>
-    <section className={styles.section}>
-      <div className={styles.shell}><div className={styles.split}>
-        <div><p className={styles.label}><T>{"FİKİRDEN YAYINA"}</T></p><h2 className={styles.title}><T>{"Nasıl ilerliyoruz?"}</T></h2><p className={styles.description}><T>{"Belirsizliği azaltan, her adımda görünür çıktı üreten çalışma akışı."}</T></p></div>
-        <ol className={styles.steps}>{service.process.map((step, index) => <li key={step} className={styles.step}>
-          <span className={styles.stepNumber}><T>{String(index + 1).padStart(2, "0")}</T></span><div><h3><T>{step}</T></h3><p><T>{"Kontrollü teslimat · açık iletişim · ölçülebilir çıktı"}</T></p></div>
-        </li>)}</ol>
-      </div></div>
-    </section>
-    <section className={styles.section}>
-      <div className={styles.shell}>
-        <p className={styles.label}><T>{"TEKNOLOJİ SETİ"}</T></p><div className={styles.technologies}>{service.technologies.map(technology => <span key={technology} className={styles.technology}><CircleDot size={12} /><T>{technology}</T></span>)}</div>
-        <div className={styles.cta}>
-          <div><p className={styles.label}><T>{"BİR SONRAKİ ADIM"}</T></p><h2 className={styles.title}><T>{"Bu çözümü projenize uyarlayalım."}</T></h2><p className={styles.description}><T>{"İhtiyacınızı konuşalım, kapsamı ve en doğru başlangıç yolunu birlikte netleştirelim."}</T></p></div>
-          <Link href="/contact" className={styles.button}><T>{"Projeyi konuşalım "}</T><ArrowUpRight size={17} /></Link>
-        </div>
-        <Link href={"/services/" + nextService.slug} className={styles.next}><span><small><T>{"Sıradaki hizmet"}</T></small><strong><T>{nextService.title}</T></strong></span><ArrowUpRight size={22} /></Link>
-      </div>
-    </section>
-  </div>
+export default async function Detail({params}:Props){
+ const {slug}=await params
+ const i=catalog.findIndex(item=>item.slug===slug)
+ if(i<0)notFound()
+ const s=catalog[i],next=catalog[(i+1)%catalog.length]
+ const {locale,t}=await getLanguage()
+ const Icon=[Globe2,Megaphone,MessagesSquare,ShoppingBag,Code2,Search,Smartphone,Users,BrainCircuit][i]
+ return <div className="wrap service">
+ <JsonLd data={{"@context":"https://schema.org","@graph":[serviceJsonLd(s,locale,t),breadcrumbJsonLd([{name:"MegDev",path:"/"},{name:t("Hizmetler"),path:"/services"},{name:t(s.title),path:"/services/"+slug}],locale)]}}/>
+ <section className="section intro"><div>
+ <Link className="tag" href="/services"><T>← TÜM HİZMETLER / 0</T>{i+1}</Link>
+ <h1><T>{s.title}</T><span>.</span></h1><p><T>{s.description}</T></p>
+ <Link className="btn dark" href={"/contact?service="+s.slug}><T>Teklif al</T> <ArrowUpRight/></Link></div>
+ <div className="stamp"><Icon strokeWidth={1.3}/></div></section>
+ <section className="section split"><div><div className="tag"><T>01 / KAPSAM</T></div><h2><T>Neler dahil</T><span>?</span></h2><p><T>{s.outcome}</T></p></div>
+ <ul>{s.features.map(f=><li key={f}><svg><use href="#star"/></svg><T>{f}</T></li>)}</ul></section>
+ <section className="section split"><div><div className="tag"><T>02 / SÜREÇ</T></div><h2><T>Nasıl ilerliyoruz</T><span>?</span></h2></div>
+ <ol>{s.process.map((f,n)=><li key={f}><small>0{n+1}</small><T>{f}</T></li>)}</ol></section>
+ <div className="tools">{s.technologies.map(t=><b key={t}><T>{t}</T></b>)}</div>
+ <Link className="nextLink" href={"/services/"+next.slug}><div className="tag"><T>SIRADAKİ HİZMET</T></div><h2><T>{next.title}</T> ↗</h2></Link></div>
 }

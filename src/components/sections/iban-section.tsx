@@ -2,12 +2,12 @@
 
 import { T, LocalizedElement } from "@/components/i18n/text"
 import { useState } from "react"
-import { Copy, Check, Building2, CreditCard, ArrowUpRight, Zap, Lock } from "lucide-react"
+import { Copy, Check, Building2, CreditCard, ArrowUpRight } from "lucide-react"
 import Link from "@/components/i18n/link"
 import Image from "next/image"
 import { motion } from "motion/react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import styles from "./public-experience.module.css"
+import styles from "./payment.module.css"
 
 const IBAN = "TR39 0001 5001 5800 7317 6191 97"
 const bankName = "VakıfBank"
@@ -37,8 +37,8 @@ export function IBANSection() {
       <div className={styles.container}>
         <div className={styles.heading}>
           <p className={styles.eyebrow}><T>{"Ödeme seçenekleri"}</T></p>
-          <h2><T>{"Size uygun yöntem."}</T></h2>
-          <p><T>{"Size en uygun yöntemi seçerek işlemlerinizi hızlıca tamamlayabilirsiniz."}</T></p>
+          <h1><T>{"Ödeme yöntemi"}</T><span>.</span></h1>
+          <p><T>{"Kartla ödeme için bağlantı isteyebilir veya havale bilgilerini görüntüleyebilirsiniz."}</T></p>
         </div>
         <Tabs defaultValue="card" className={styles.paymentTabs}>
           <TabsList className={styles.paymentTabList}>
@@ -49,8 +49,8 @@ export function IBANSection() {
             <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className={styles.paymentCard}>
               <CreditCard className={styles.paymentIcon} />
               <h3><T>{"Kredi Kartı ile Ödeme"}</T></h3>
-              <p className={styles.paymentDescription}><T>{"Tüm banka ve kredi kartlarına 12 aya varan taksit seçenekleri. 3D Secure ve SSL şifreleme ile %100 güvenli altyapı."}</T></p>
-              <div className={styles.assurances}><span><Lock /><T>{"3D Secure"}</T></span><span><Zap /><T>{"Hızlı İşlem"}</T></span></div>
+              <p className={styles.paymentDescription}><T>{"Kartla ödeme bağlantısı ve taksit seçenekleri için bize ulaşın."}</T></p>
+              
               <Link href="/contact" className={`${styles.pill} ${styles.primary}`}><T>{"Ödeme Bağlantısı Alın"}</T><ArrowUpRight /></Link>
               <div className={styles.paymentLogos}>
                 <Image src="/images/visa.svg" alt="Visa" width={74} height={24} />

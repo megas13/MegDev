@@ -186,7 +186,7 @@ export function NdaAcceptance({
                         onKeyDown={(event) => handleKeyDown(index, event)}
                         onFocus={(event) => event.currentTarget.select()}
                         aria-label={`${t("Doğrulama kodu")} ${index + 1}`}
-                        animate={digit ? { scale: [1, 1.08, 1], borderColor: "rgba(215,255,67,0.65)" } : { scale: 1 }}
+                        animate={digit ? { scale: [1, 1.08, 1], borderColor: "rgba(255,115,57,0.65)" } : { scale: 1 }}
                         transition={{ duration: 0.2 }}
                         className="h-13 min-w-0 w-11 rounded-xl border border-white/15 bg-background/80 text-center font-mono text-xl font-black text-primary caret-accent outline-none transition-[border-color,box-shadow,transform] focus:-translate-y-1 focus:border-accent focus:shadow-[0_8px_24px_rgba(57,208,194,0.13)] sm:h-15 sm:w-14 sm:text-2xl"
                       />
@@ -199,7 +199,7 @@ export function NdaAcceptance({
                     type="button"
                     disabled={!checked || code.length !== 6 || loading}
                     onClick={() => submit("accept")}
-                    className="group flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 font-bold text-background shadow-[0_10px_30px_rgba(215,255,67,0.10)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(215,255,67,0.18)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
+                    className="group flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 font-bold text-background shadow-[0_10px_30px_rgba(255,115,57,0.10)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(255,115,57,0.18)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
                   >
                     {loading ? <Loader className="h-5 w-5 animate-spin" /> : <CheckCircle className="h-5 w-5 transition-transform group-hover:scale-110" />}
                     <T>{"Kodu Doğrula ve Kabul Et"}</T></button>

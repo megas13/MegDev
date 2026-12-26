@@ -1,4 +1,5 @@
-import { services, siteConfig } from "@/constants"
+import { catalog as services } from "@/components/agency/catalog"
+import { siteConfig } from "@/constants"
 import { intlLocales, localizedHref, type Locale } from "@/lib/i18n/config"
 
 const configuredUrl = process.env.NEXT_PUBLIC_APP_URL || "https://megdev.com.tr"
