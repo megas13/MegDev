@@ -26,7 +26,7 @@ export default async function Detail({params}:Props){
  <section className="section intro"><div>
  <Link className="tag" href="/services"><T>← TÜM HİZMETLER / 0</T>{i+1}</Link>
  <h1><T>{s.title}</T><span>.</span></h1><p><T>{s.description}</T></p>
- <Link className="btn dark" href={"/contact?service="+s.slug}><T>Teklif al</T> <ArrowUpRight/></Link></div>
+ <Link className="btn dark" href={"/basla?service="+s.slug}><T>Teklif al</T> <ArrowUpRight/></Link></div>
  <div className="stamp"><Icon strokeWidth={1.3}/></div></section>
  <section className="section split"><div><div className="tag"><T>01 / KAPSAM</T></div><h2><T>Neler dahil</T><span>?</span></h2><p><T>{s.outcome}</T></p></div>
  <ul>{s.features.map(f=><li key={f}><svg><use href="#star"/></svg><T>{f}</T></li>)}</ul></section>

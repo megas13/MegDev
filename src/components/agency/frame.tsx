@@ -7,21 +7,22 @@ import {usePathname} from "next/navigation"
 import {basePath} from "@/lib/i18n/config"
 import {siteConfig} from "@/constants"
 import {Menu,X,ArrowUpRight,MessageCircle} from "lucide-react"
+import {Visit} from "./stories"
 import {Symbols} from "./art"
 import "./agency.css"
 
 const links=[["/","Ana Sayfa"],["/services","Hizmetler"],["/portfolio","Projeler"],["/about","Ajans"],["/processes","Süreç"],["/blog","Blog"]]
-const customerLinks=[["/track","Proje takibi"],["/odeme","Ödeme"],["/downloads","İndirmeler"],["/subtrack","SubTrack"]]
+const customerLinks=[["/musteri","Müşteri paneli"],["/basla","Proje sihirbazı"],["/track","Proje takibi"],["/odeme","Ödeme"],["/downloads","İndirmeler"],["/subtrack","SubTrack"]]
 export function Agency({children}:{children:ReactNode}){
  const {locale,t}=useLanguage()
  const [open,setOpen]=useState(false)
  const path=basePath(usePathname())
  const close=()=>setOpen(false)
- const editorial=["/","/portfolio","/contact","/blog","/about","/processes","/services","/track","/downloads","/odeme","/gizlilik-sozlesmesi"].includes(path)||path.startsWith("/services/")||path.startsWith("/portfolio/")
+ const editorial=["/basla","/musteri","/","/portfolio","/contact","/blog","/about","/processes","/services","/track","/downloads","/odeme","/gizlilik-sozlesmesi"].includes(path)||path.startsWith("/services/")||path.startsWith("/portfolio/")
  const light=["/kvkk","/kosullar","/subtrack-hesap-silme","/subtrack-gizlilik-sozlesmesi"].includes(path)
  return <div className="siteShell" id="top" onKeyDown={e=>{if(e.key==="Escape")close()}}>
  <div className="agency mast" onBlur={e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))close()}}>
- <Symbols/>
+ <Symbols/>{editorial&&<Visit/>}
  <header className="wrap">
  <Link className="logo" href="/" aria-label="MegDev"><svg viewBox="0 0 54 36" fill="currentColor"><path d="M0 34 11 2h10L10 34zm16 0L27 2h10L26 34zm16 0L43 2h10L42 34z"/></svg>megdev</Link>
  <nav id="nav" className={open?"open":""} onClick={e=>{if((e.target as Element).closest("a"))close()}}>
@@ -31,11 +32,11 @@ export function Agency({children}:{children:ReactNode}){
  <button id="menu" aria-expanded={open} aria-controls="nav" aria-label={t("Menü")} onClick={()=>open?close():setOpen(true)}>{open?<X/>:<Menu/>}</button>
  </header>
  </div>
- <main onClick={close} className={editorial?"agency":light?"reading":"special"}>{children}</main>
+ <main key={path} onClick={close} className={editorial?"agency":light?"reading":"special"}>{children}</main>
  <div className="agency">
- {editorial&&path!=="/contact"&&<a className="quickChat" href={"https://wa.me/"+siteConfig.whatsapp.replace(/\D/g,"")} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><MessageCircle size={25}/></a>}
+ {editorial&&path!=="/contact"&&path!=="/basla"&&<a className="quickChat" href={"https://wa.me/"+siteConfig.whatsapp.replace(/\D/g,"")} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><MessageCircle size={25}/></a>}
  <footer id="iletisim"><div className="wrap">
- <div className="footGrid"><div><Link href="/contact"><h2><T>Projeni anlat</T><span>↗</span></h2></Link>
+ <div className="footGrid"><div><Link href="/basla"><h2><T>Projeni anlat</T><span>↗</span></h2></Link>
  <a href={"mailto:"+siteConfig.email}>{siteConfig.email}</a><a href={"tel:"+siteConfig.whatsapp}>{siteConfig.phone}</a>
  <div className="footSocial">
  <a href={siteConfig.instagram}>Instagram ↗</a>

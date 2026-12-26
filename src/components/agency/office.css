@@ -1,0 +1,428 @@
+.office {
+  --line: #15151330;
+  --card: #fff;
+  --accent: #ff570f;
+  color: inherit;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.office.adminOffice {
+  --line: #ffffff30;
+  --card: #222220;
+  --accent: #ff9454;
+  color: #faf8f4;
+  max-width: 1220px;
+  margin: auto;
+}
+.office.blockSpace {
+  padding-block: clamp(42px, 6vw, 95px) 90px;
+}
+.office.linksBox {
+  padding-block: 32px;
+}
+.office .og {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 14px;
+}
+.office.linksBox .og a,
+.office .choice,
+.office .metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 22px;
+  align-items: flex-start;
+  text-align: left;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+.office.linksBox .og a:hover,
+.office .choice:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+.office.linksBox svg {
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+.office strong,
+.office blockquote {
+  font-size: clamp(21px, 2vw, 31px);
+  letter-spacing: -0.04em;
+  font-weight: 650;
+  line-height: 1.18;
+}
+.office .metrics strong {
+  font-size: 22px;
+}
+.office .stack,
+.office.stack,
+.office label,
+.office .summary {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+.office fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.office .surface,
+.office .summary {
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: clamp(20px, 3vw, 44px);
+}
+.office .summary {
+  background: #181815;
+  color: white;
+  gap: 15px;
+  align-items: stretch;
+}
+.office .summary button {
+  text-align: left;
+  display: block;
+  border: 0;
+  padding: 0;
+  color: inherit;
+}
+.office .summary [aria-current],
+.office h2 span,
+.office h1 span {
+  color: var(--accent);
+}
+.office .summary hr {
+  opacity: 0.3;
+}
+.office .planGrid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.office h1,
+.office h2,
+.office h3,
+.office p {
+  margin: 0;
+  color: inherit;
+  max-width: none;
+  line-height: 1.25;
+}
+.office h1 {
+  font-size: clamp(40px, 6vw, 90px);
+  letter-spacing: -0.065em;
+  margin: 10px 0 22px;
+}
+.office h2 {
+  font-size: clamp(29px, 3.2vw, 52px);
+  letter-spacing: -0.05em;
+  font-weight: 680;
+}
+.office h3 {
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+.office p {
+  font-size: 17px;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+.office label,
+.office small {
+  font-size: 14px;
+  line-height: 1.5;
+  gap: 6px;
+}
+.office small {
+  display: block;
+  opacity: 0.82;
+}
+.office input,
+.office textarea,
+.office select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 12px;
+  font: inherit;
+  color: inherit;
+}
+.office textarea {
+  min-height: 92px;
+}
+.office input[type="checkbox"] {
+  width: 19px;
+  min-height: 19px;
+}
+.office progress,
+.office input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  padding: 0;
+}
+.office :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.office .actions,
+.office .tabs,
+.office .inline {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.office .inline {
+  flex-wrap: nowrap;
+}
+.office .actions {
+  justify-content: space-between;
+  align-items: end;
+}
+.office .actions label {
+  flex: 1 1 170px;
+}
+.office .tabs {
+  gap: 7px;
+  margin: 0 0 20px;
+}
+.office button,
+.office .actions a {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  min-height: 42px;
+  padding: 10px 17px;
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+.office button:hover {
+  border-color: var(--accent);
+}
+.office button[aria-pressed="true"] {
+  background: #191917;
+  color: white;
+  border-color: var(--accent);
+}
+.office button.primary,
+.adminOffice button[aria-pressed="true"],
+.office .feedback {
+  background: var(--accent);
+  color: #161513;
+  border-color: transparent;
+  align-self: flex-start;
+}
+.office .feedback {
+  position: sticky;
+  top: 90px;
+  z-index: 5;
+  padding: 14px 22px;
+  border-radius: 16px;
+}
+.office button.remove {
+  color: #ffae96;
+}
+.office button:disabled {
+  opacity: 0.56;
+  cursor: default;
+}
+.office .choice span {
+  font-size: 13px;
+}
+.office .choice b {
+  font-size: 17px;
+}
+.office [role="alert"] {
+  color: #ae3000;
+}
+.office .preview {
+  position: relative;
+  border: 9px solid #181815;
+  border-radius: 18px;
+  width: 100%;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  margin: auto;
+  background: #eee;
+  transition: width 0.3s;
+}
+.office .preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.office .preview i {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+}
+.office .device1 {
+  width: min(520px, 100%);
+  aspect-ratio: 3/4;
+}
+.office .device2 {
+  width: min(300px, 100%);
+  aspect-ratio: 9/18;
+  border-radius: 32px;
+}
+@media (max-width: 900px) {
+  .office .planGrid {
+    grid-template-columns: 1fr;
+  }
+  .office .summary button,
+  .office .summary hr {
+    display: none;
+  }
+  .office .summary {
+    gap: 8px;
+  }
+  .office .og {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  }
+  .office.linksBox .og {
+    grid-template-columns: 1fr;
+  }
+  .office.linksBox svg {
+    margin-bottom: 0;
+  }
+  .office .choice {
+    padding: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes pageIn {
+    from {
+      opacity: 0.3;
+      transform: translateY(7px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .siteShell main.agency > div:first-child,
+  .siteShell main.agency > section:first-child,
+  .office .surface {
+    animation: pageIn 0.27s ease-out;
+  }
+}
+.agency .office h1 {
+  white-space: normal;
+  font-size: clamp(36px, 6.4vw, 90px);
+  line-height: 1.04;
+  margin: 14px 0 28px;
+  text-wrap: balance;
+}
+.agency .office h2 {
+  font-size: clamp(28px, 3.4vw, 50px);
+  margin: 0;
+  line-height: 1.06;
+  white-space: normal;
+}
+.agency .office small {
+  font-size: 14px;
+  color: inherit;
+  margin: 0;
+  font-weight: 450;
+}
+.agency .office .choice span,
+.agency .office.linksBox a span {
+  color: inherit;
+}
+.agency .office .choice small {
+  font-size: 13px;
+}
+.agency .office progress {
+  border: 0;
+  height: 7px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #484842;
+}
+.agency .office progress::-webkit-progress-bar {
+  background: #484842;
+}
+.agency .office progress::-webkit-progress-value {
+  background: #ff6926;
+}
+.agency .office .summary button {
+  min-height: 24px;
+}
+.agency .office .summary small {
+  color: #f6f6ef;
+}
+.agency .office .summary p {
+  color: #fff;
+}
+.agency .office .choice b {
+  line-height: 1.24;
+}
+.agency .office .og a {
+  color: var(--ink);
+}
+.agency .office .planGrid .choice {
+  min-height: 100px;
+  justify-content: space-between;
+}
+.agency .office .surface a:not(.primary) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.office .surface label {
+  min-width: 0;
+}
+.office .surface label:has(textarea) {
+  grid-column: 1/-1;
+}
+.office .surface .tabs button {
+  flex-wrap: wrap;
+}
+.office .surface input[type="file"] {
+  max-width: 100%;
+}
+.office .surface input::file-selector-button {
+  margin-right: 8px;
+}
+@media (max-width: 700px) {
+  .agency .office .planGrid .og {
+    grid-template-columns: 1fr;
+  }
+  .agency .office .summary {
+    padding: 17px;
+  }
+  .agency .office .planGrid .choice {
+    min-height: 75px;
+  }
+  .agency .office .summary small:empty {
+    display: none;
+  }
+  .agency .office .tabs button {
+    font-size: 13px;
+    padding: 10px 13px;
+  }
+}

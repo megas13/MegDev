@@ -16,6 +16,7 @@ const pages: Array<{
   priority: number
 }> = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
+  { path: "/basla", changeFrequency: "monthly", priority: 0.8 },
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
   { path: "/services", changeFrequency: "monthly", priority: 0.9 },
   ...services.map((service) => ({

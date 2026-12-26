@@ -1,6 +1,6 @@
 import {cache} from "react"
 import {notFound} from "next/navigation"
-import Image from "next/image"
+import {Stories} from "@/components/agency/stories"
 import Link from "@/components/i18n/link"
 import {adminRequest} from "@/lib/nhost"
 import {GET_PORTFOLIO} from "@/lib/nhost-graphql"
@@ -24,7 +24,7 @@ export default async function Project({params}:Props){
  return <div className="wrap inside">
  <Link href="/portfolio" className="tag">← <T>Projeler</T></Link>
  <div className="headline"><h1>{p.title}<span>.</span></h1><p>{p.category}</p></div>
- {image&&<div className="workCover"><Image src={image} alt={p.title} fill unoptimized/></div>}
+ <Stories project={p.id} image={image} title={p.title}/>
  <p style={{whiteSpace:"pre-line",maxWidth:"46em"}}>{p.description}</p>
  <div className="chips">{p.technologies?.map((t:string)=><b key={t}>{t}</b>)}</div>
  {/^https?:\/\//i.test(p.project_url)&&<a className="btn dark" href={p.project_url} target="_blank" rel="noopener noreferrer"><T>Projeyi aç</T> ↗</a>}

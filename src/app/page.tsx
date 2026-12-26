@@ -1,3 +1,5 @@
+import {ToolLinks} from "@/components/agency/planner"
+import {Stories} from "@/components/agency/stories"
 import Image from "next/image"
 import {T} from "@/components/i18n/text"
 import {Projects} from "@/components/agency/projects"
@@ -15,7 +17,7 @@ return <>
 <div className="tag"><svg><use href="#star"/></svg> <T>KREATİF DİJİTAL AJANS</T></div>
 <h1><T>Dijitalde</T><br/><span><T>ses</T><svg viewBox="0 0 180 18"><path d="M2 14Q74 -4 177 7Q180 9 174 10Q83 7 3 18Z" fill="currentColor"/></svg></span> <T>getirin.</T></h1>
 <p><T>Web tasarımı, reklam yönetimi ve yazılımla markanızı doğru kitleyle buluşturuyoruz.</T></p>
-<div className="buttons"><Link className="btn orange" href="/contact"><T>Projeni Anlat</T> <svg><use href="#arrow"/></svg></Link><Link className="more" href="/portfolio"><T>İşlerimizi Gör</T> <svg><use href="#arrow"/></svg></Link></div>
+<div className="buttons"><Link className="btn orange" href="/basla"><T>Projeni Anlat</T> <svg><use href="#arrow"/></svg></Link><Link className="more" href="/portfolio"><T>İşlerimizi Gör</T> <svg><use href="#arrow"/></svg></Link></div>
 </div>
 <div className="visual">
 <Image src="/meg.webp" width={1100} height={1100} preload unoptimized alt={t("Turuncu kulaklık ve siyah güneş gözlüğü takan mermer heykel")} />
@@ -25,6 +27,7 @@ return <>
 </div>
 </section>
 <Ticker />
+<ToolLinks/>
 <section className="wrap section" id="hizmetler">
 <div className="tag"><svg><use href="#star"/></svg> <T>HİZMETLERİMİZ</T></div>
 <h2><T>Neler yapıyoruz</T><span>?</span></h2>
@@ -32,6 +35,7 @@ return <>
 <Link className="btn dark" href="/services"><T>Tüm hizmetler</T> ↗</Link>
 </section>
 <Projects connected={Boolean(process.env.NHOST_ADMIN_SECRET)} compact/>
+<Stories/>
 <section className="wrap section" id="ajans"><div>
 <div className="tag"><svg><use href="#star"/></svg> <T>AJANS</T></div>
 <h2><T>Biz MegDev’iz</T><span>.</span></h2>

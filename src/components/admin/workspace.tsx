@@ -13,6 +13,7 @@ import { ReceiptText, FileCode2, FileText, FolderKanban, Inbox, LogOut, LayoutDa
 
 const navItems = [
   { href: "/admin", label: "Genel Bakış", icon: LayoutDashboard },
+  { href: "/admin/office", label: "İş Yönetimi", icon: Kanban },
   { href: "/admin/projects", label: "Projeler", icon: Kanban },
   { href: "/admin/quotes", label: "Teklifler", icon: ReceiptText },
   { href: "/admin/contracts", label: "Sözleşmeler", icon: ScrollText },
@@ -33,7 +34,7 @@ export function Workspace({children,signOut}:{children:React.ReactNode;signOut?:
  <aside className={cn(open&&"shown")}>
  <div className="brand"><Link href="/"><em>{"///"}</em> megdev</Link><button onClick={()=>setOpen(false)} aria-label="Kapat"><X/></button></div>
  <nav>{navItems.map(({href,label,icon:Icon},i)=><div key={href}>
- {[0,2,5].includes(i)&&<small>{i===0?"ÇALIŞMA ALANI":i===2?"MÜŞTERİ İŞLERİ":"İÇERİK"}</small>}
+ {[0,3,6].includes(i)&&<small>{i===0?"ÇALIŞMA ALANI":i===3?"MÜŞTERİ İŞLERİ":"İÇERİK"}</small>}
  <Link href={href} aria-current={href===pathname?"page":undefined} onClick={()=>setOpen(false)}><Icon size={18}/><T>{label}</T></Link></div>)}</nav>
  {signOut?<button className="logout" onClick={signOut}><LogOut size={18}/> Çıkış yap</button>:<Link className="logout" href="/admin">Giriş ekranı ↗</Link>}
  </aside>
