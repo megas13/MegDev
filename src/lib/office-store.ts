@@ -96,6 +96,7 @@ export async function mail(
   subject: string,
   text: string,
   to = process.env.NOTIFY_EMAIL || siteConfig.email,
+  template?: { html: string; replyTo: string },
 ) {
   const { SMTP_HOST, SMTP_USER, SMTP_PASS, SMTP_PORT, SMTP_FROM } = process.env
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !SMTP_FROM || !to) return false
@@ -113,6 +114,10 @@ export async function mail(
       to,
       subject: "MegDev · " + subject,
       text,
+      ...(template && {
+        html: template.html,
+        replyTo: { name: "", address: template.replyTo },
+      }),
     })
     return Boolean(sent.accepted.length)
   } catch {

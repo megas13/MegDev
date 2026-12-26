@@ -1,3 +1,4 @@
+import { requestEmail } from "@/lib/request-email"
 import { isAdminRequest } from "@/lib/admin-auth"
 import { limited } from "@/lib/request-limit"
 import {
@@ -158,24 +159,12 @@ export async function POST(req: Request) {
         })
       }
       await save(action, d)
+      const message = requestEmail(action, d)
       const notified = await mail(
-        action === "booking" ? "Ön görüşme talebi" : "Proje talebi",
-        [
-          d.name,
-          email,
-          d.phone,
-          d.slot,
-          d.service,
-          d.package,
-          d.features,
-          d.industry,
-          d.budget,
-          d.deadline,
-          d.note,
-          "https://megdev.com.tr/admin/office",
-        ]
-          .filter(Boolean)
-          .join("\n"),
+        message.subject,
+        message.text,
+        undefined,
+        message,
       )
       return Response.json({ ok: true, notified })
     }

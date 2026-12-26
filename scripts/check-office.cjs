@@ -6,7 +6,8 @@ const ts = require("typescript"),
 const db = new PGlite(),
   jar = new Map(),
   cache = {}
-let admin = false,
+let lastMail,
+  admin = false,
   pin
 const env = {
   NHOST_ADMIN_SECRET: "localtest",
@@ -32,6 +33,7 @@ const mocks = {
   nodemailer: {
     createTransport: () => ({
       sendMail: async (m) => {
+        lastMail = m
         if (m.text.includes("kodunuz")) pin = m.text.match(/\d{6}/)[0]
         return { accepted: [m.to] }
       },
@@ -135,6 +137,7 @@ async function main() {
   const slot = pub.available[0],
     name = "O'Neil"
   await request("booking", { email, name, slot })
+  assert.match(lastMail.html, /tab=booking/)
   await request("booking", { email, name, slot }, 409)
   await request("lead", {
     email,
@@ -142,11 +145,17 @@ async function main() {
     service,
     level: "0",
     industry: "tech",
-    budget: "open",
+    budget: "20000",
+    note: "<div>Merhaba</div>",
     deadline: "1",
     extras: [0],
     amount: "10",
   })
+  assert.equal(lastMail.replyTo.address, email)
+  assert.match(lastMail.text, /Müşteri bütçesi: 20\.000 TL/)
+  assert.match(lastMail.text, /Tahmini fiyat: 125 TL/)
+  assert.match(lastMail.html, /&lt;div&gt;Merhaba/)
+  assert.doesNotMatch(lastMail.html, /<div>Merhaba/)
   await request("code", { email })
   assert.ok(pin)
   await request("verify", { email, code: "bad" }, 401)

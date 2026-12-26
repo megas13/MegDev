@@ -494,8 +494,10 @@ export function Desk({ admin = false }: { admin?: boolean }) {
       )
   }, [admin])
   useEffect(() => {
+    if (admin && new URLSearchParams(location.search).get("tab") === "booking")
+      choose("booking")
     load().catch((e) => notify(e.message))
-  }, [load])
+  }, [admin, load])
   const run: Run = async (action, d = {}) => {
     if (busy) return false
     wait(true)
